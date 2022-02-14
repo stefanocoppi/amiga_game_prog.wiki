@@ -7,7 +7,7 @@ The tutorial contents will be the following:
 
 - [Part 1 - Tools](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-1:-Tools)
 - [Part 2 - Reference documentation](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-2:-Reference-documentation)
-- Part 3 - Amiga hardware overview
+- [Part 3 - Amiga hardware overview](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-3:-Amiga-hardware-overview)
 - Part 4 - Game Concept
 - [Part 5 -Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
 - Part 6 - Debug techniques
