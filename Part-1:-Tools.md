@@ -1,7 +1,7 @@
 Before starting game development on Amiga, you will need some tools. I prefer free and open source tools.
 
 # Amiga Emulator
-I suggest using WinUAE. I recommend to use Kickstart 3.1 Operating System and if you want an easy way to get a pre-configured Amiga environment, you can use ClassicWB.
+I suggest using [WinUAE](https://www.winuae.net/). I recommend to use Kickstart 3.1 Operating System and if you want an easy way to get a pre-configured Amiga environment, you can use [ClassicWB](https://classicwb.abime.net/classicweb/lite.htm).
 
 
 # Assembler
