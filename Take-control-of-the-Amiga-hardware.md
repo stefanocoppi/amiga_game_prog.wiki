@@ -164,7 +164,7 @@ The third operation to do is the most critical one, in fact it is the one that d
 We will see that in the initialization phase of the game we will have to re-enable only the DMA channels that we will use. Before disabling anything, let's save the state of the registers in appropriate variables: old_intena, old_intreq, old_adkcon, old_dma. So we disable the interrups by writing to the INTENA register. And then we disable the DMA channels by writing to the DMACON register.
 The following code snippet implements the above:
 
-
+```nasm
     ;***************************************************************************
     ; Takes full control of Amiga hardware, disabling the O.S.
     ;***************************************************************************
@@ -191,6 +191,7 @@ The following code snippet implements the above:
         move.w  DMACONR(a5),old_dma     ; saves state of DMA channels
         move.w  #$7fff,DMACON(a5)       ; disables all DMA channels
         rts
+```
 
 ## release_system implementation
 
