@@ -140,7 +140,7 @@ Now let's see how to define some variables in assembly language. We will start b
 To define variables of the word or long type, it is sufficient to use the dc.w (for words) or dc.l (for longs) directive of the Assembler, which defines a variable of the word or long type, at 16 or 32 bits , and allows you to assign its initial value.
 The following code snippet shows the definition of the variables:
 
-
+```m68k
     ;***************************************************************************
     ; VARIABLES
     ;***************************************************************************
@@ -154,6 +154,7 @@ The following code snippet shows the definition of the variables:
     old_adkcon      dc.w    0                       ; saved value of ADKCON
     return_msg      dc.l    0
     wb_view         dc.l    0
+```
 
 ### Disable multitasking and interrupts of the O.S.
 The second operation to do is to disable multitasking and interrupts of the operating system. To do this we use the functions of Exec Forbid, which disables multitasking and Disable, which disables interrupts. In this way we are sure that our video game will use all the available CPU time, avoiding giving it to other processes or interrupts management routines.
@@ -164,7 +165,7 @@ The third operation to do is the most critical one, in fact it is the one that d
 We will see that in the initialization phase of the game we will have to re-enable only the DMA channels that we will use. Before disabling anything, let's save the state of the registers in appropriate variables: old_intena, old_intreq, old_adkcon, old_dma. So we disable the interrups by writing to the INTENA register. And then we disable the DMA channels by writing to the DMACON register.
 The following code snippet implements the above:
 
-```nasm
+```m68k
     ;***************************************************************************
     ; Takes full control of Amiga hardware, disabling the O.S.
     ;***************************************************************************
@@ -214,7 +215,7 @@ The next step is to restore the system copperlists. The default values ​​are
 The last step is to close the graphics.library using the Exec's CloseLibrary function.
 Below is the source code of the routine described:
 
-
+```m68k
     ;***************************************************************************
     ; Releases the hardware control to the O.S.
     ;***************************************************************************
@@ -243,7 +244,7 @@ Below is the source code of the routine described:
         move.l  sys_cop2(a1),COP2LC(a5) ; restores the system copperlist 2
         jsr     CloseLibrary(a6)        ; closes graphics.library
         rts
-
+```
 
 ## Main loop implementation
 The main flow of our program will be implemented in the "main.s" file. We will initially find the include files.
@@ -254,7 +255,7 @@ At the exit of the loop we will call the release_system to give back control of 
 At the end we find the inclusion of the various modules, for the moment only the "hw_takeover.s" module.
 Below is the source code of the main.s module:
 
-
+```m68k
     ;***************************************************************************
     ; MAIN
     ;***************************************************************************
@@ -273,6 +274,7 @@ Below is the source code of the main.s module:
         rts
         
         include	"hw_takeover.s"
+```
 
 ## Execution and conclusions
 
