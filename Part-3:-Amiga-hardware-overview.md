@@ -1,6 +1,7 @@
 Since we want to program directly the Amiga hardware, we need to understand its architecture, which is shown in the following figure.
 
-![amiga_architecture drawio](https://user-images.githubusercontent.com/4105671/153923658-254c5552-b807-4bd5-b3f0-ad3a0987694a.png)
+![amiga_architecture drawio](https://user-images.githubusercontent.com/4105671/153927737-fe4189a6-a574-49b8-8ad4-91c5f370e429.png)
+
 
 The CPU is based on Motorola 680x0 family. The original Amiga 500 was equipped with a 68000 running at 7 Mhz. The Amiga 1200 was equipped with a 68EC020 at 14 Mhz. The Amiga 4000 was equipped with a 68030 or 68040 at 25 Mhz. The 68000 CPU has 32 bit registers, while the data bus is 16 bits wide.  
 Amiga was equipped with two types of RAM memory:
