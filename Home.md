@@ -5,7 +5,7 @@ The tutorials will be addressed to beginners, the only pre-requisite is the know
 
 The tutorial contents will be the following:
 
-- Part 1 - Tools
+- [Part 1 - Tools](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-1:-Tools)
 - Part 2 - Reference documentation
 - Part 3 - Amiga hardware overview
 - Part 4 - Game Concept
