@@ -5,13 +5,13 @@ I suggest using [WinUAE](https://www.winuae.net/). I recommend to use Kickstart 
 
 
 # Assembler
-My favourite assembler for Amiga is AsmPro, because it has syntax highlighting and a good debugger.
+My favourite assembler for Amiga is [AsmPro](https://aminet.net/package/dev/asm/AsmPro1.18src), because it has syntax highlighting and a good debugger.
 
 
 # Code Editor
 I suggest to write code on Windows, using a modern editor, in this way you will be more productive. It is essential to have powerful search and code navigation functions.
-My choice is Notepad++ with an extension for Motorola 68000 assembly.
-But you can also use Visual Studio Code with Amiga Assembly Extension.
+My choice is [Notepad++](https://notepad-plus-plus.org/) with an [extension](notepad-plus.sourceforge.net/commun/userDefinedLang/68K_Assembly.xml) for Motorola 68000 assembly.
+But you can also use [Visual Studio Code](https://code.visualstudio.com/) with [Amiga Assembly Extension](https://marketplace.visualstudio.com/items?itemName=prb28.amiga-assembly).
 
 
 # Souce code versioning
