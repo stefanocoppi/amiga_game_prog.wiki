@@ -10,8 +10,8 @@ My favourite assembler for Amiga is [AsmPro](https://aminet.net/package/dev/asm/
 
 # Code Editor
 I suggest to write code on Windows, using a modern editor, in this way you will be more productive. It is essential to have powerful search and code navigation functions.
-My choice is [Notepad++](https://notepad-plus-plus.org/) with an [extension](notepad-plus.sourceforge.net/commun/userDefinedLang/68K_Assembly.xml) for Motorola 68000 assembly.
-But you can also use [Visual Studio Code](https://code.visualstudio.com/) with [Amiga Assembly Extension](https://marketplace.visualstudio.com/items?itemName=prb28.amiga-assembly).
+My choice is [Visual Studio Code](https://code.visualstudio.com/) with [Amiga Assembly Extension](https://marketplace.visualstudio.com/items?itemName=prb28.amiga-assembly). 
+But you can also use [Notepad++](https://notepad-plus-plus.org/) with an [extension](notepad-plus.sourceforge.net/commun/userDefinedLang/68K_Assembly.xml) for Motorola 68000 assembly.
 
 
 # Souce code versioning
