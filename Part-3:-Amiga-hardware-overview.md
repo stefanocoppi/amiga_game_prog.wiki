@@ -1,12 +1,12 @@
 Since we want to program directly the Amiga hardware, we need to understand its architecture, which is shown in the following figure.
 
-![amiga_architecture drawio](images/amiga_architecture.drawio.png)
+![amiga_architecture drawio](https://user-images.githubusercontent.com/4105671/154106500-655ef952-e22c-448b-821c-1e45cf6a05f1.png)
 
 # CPU
 The CPU is based on Motorola 680x0 family. The Amiga 500,1000 and 2000 were equipped with a 68000 running at about 7 Mhz. The Amiga 1200 was equipped with a 68EC020 at 14 Mhz. The Amiga 4000 was equipped with a 68030 or 68040 at 25 Mhz. The 68000 CPU has 32 bit registers, while the data bus and the ALU (Aritmetich Logic Unit) are 16 bits wide. The 68020,030 and 040 are full 32 bits cpus with 32 bit data bus and ALU.  
 All the 680x0 cpus have 8 data registers, 32 bit wide, called D0 - D7. These registers can also be used as 16 or 8 bit registers. 680x0 cpu also have 8 address registers, 32 bit wide, called A0 - A7. A7 is used as stack pointer and should not be changed directly. The following picture shows the registers:
 
-![68000 registers](images/68K_registers.drawio.png)
+![68K_registers drawio](https://user-images.githubusercontent.com/4105671/154106596-dc39b4bc-8936-4f09-b418-b2fc63e2a0c6.png)
 
 There also is a status register SR, 16 bits wide. The bottom 8 bits are known as Condition Code Register (CCR), whose bottom 5 bits are flags that are set/cleared depending on the outcome of an instruction. The following table shows the meaning of the CCR flags:
 | Bit pos. | Flag | Name    | Function                                |
