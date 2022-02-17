@@ -1,6 +1,6 @@
 In this tutorial we will create a 2D game which belongs to the **[shoot'em up](https://en.wikipedia.org/wiki/Shoot_%27em_up)** genre. A shoot'em up is a game in which the protagonist combats a large number of enemies by shooting at them while dodging their fire. We will create a clone of one of the most popular games of this genre: [R Type](https://en.wikipedia.org/wiki/R-Type).
 
-![R Type screenshot](images/rtype_screenshot.png)
+![rtype_screenshot](https://user-images.githubusercontent.com/4105671/154448426-501bf95f-efe9-48df-ae8c-b93114a1f25a.png)
 
 # User stories
 To specify the game mechanics, we can use the notation of *"User Stories"*, provided by the Agile development methodologies. A user story is an informal, general explanation of a software feature written from the perspective of the end user. Its purpose is to articulate how a software feature will provide value to the customer. User stories are often expressed in a simple sentence, structured as follows:  
@@ -76,7 +76,9 @@ Now we can split each epic in user stories.
 |                        | 11.3 As a game designer I want a background music during the game action. |
 |                        | 11.4 As a game designer I want sound effects for: bullet shoots, explosions,enemy hit, power up collections, game start. |
 
-![level1_map](images/level1_map.png)
+Level map:
+![level1_map](https://user-images.githubusercontent.com/4105671/154448630-652a392b-a325-4c42-9251-64dbc5a2f8e6.png)
+
 
 # Agile Project Management
 GitHub provides some useful tools to manage your game development project using Agile methodologies.  
@@ -91,13 +93,15 @@ For each user story you can create an issue. For each issue, you can specify:
 You can also add comments to the issue. When all the tasks are completed, you must close the issue.
 Each issue can be associated with a project. For a project its possible to display a Kanban view:
 
-![kanban](images/kanban.png)
+![kanban](https://user-images.githubusercontent.com/4105671/154448773-1116f393-ec11-4016-8c43-dea71228d5b8.png)
+
 
 ## Roadmap
 You can define some milestones. For each milestone you can specify the user stories included, a due date and a description.
 In this way you can define a development roadmap.
 
-![milestones](images/milestones.png)
+![milestones](https://user-images.githubusercontent.com/4105671/154448802-7dc6fa4a-7666-420c-9c3e-076ce183a913.png)
+
 
 # Graphics
 For this game we will use graphic assets ripped from the original Amiga version of R-Type.
@@ -110,15 +114,15 @@ We will need 3 different palettes for:
 The main graphic assets needed are listed below:
 - tileset for the level map
 
-![tileset](images/level1_tiles.png)
+![level1_tiles](https://user-images.githubusercontent.com/4105671/154448879-923d16ca-441e-4040-83fc-e7271108e322.png)
 
 - spritesheet for player ship
 
-![ship](images/ship.png)
+![ship](https://user-images.githubusercontent.com/4105671/154448905-5cb96a24-4918-4f32-86d5-51c0c6bae2b2.png)
 
 - spritesheet for enemies
 
-![enemy01](images/enemy01.png)
+![enemy01](https://user-images.githubusercontent.com/4105671/154448955-b09695b2-e04a-4976-b361-cc22ba3c8aaf.png)
 
 - spritesheet for bullets
 - spritesheet for power-ups
