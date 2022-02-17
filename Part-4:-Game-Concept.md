@@ -91,7 +91,7 @@ For each user story you can create an issue. For each issue, you can specify:
 - project
 
 You can also add comments to the issue. When all the tasks are completed, you must close the issue.
-Each issue can be associated to a project. For a project its possible to display a Kanban view:
+Each issue can be associated to a project. It's possible to display a Kanban view of a project:
 
 ![kanban](https://user-images.githubusercontent.com/4105671/154448773-1116f393-ec11-4016-8c43-dea71228d5b8.png)
 
