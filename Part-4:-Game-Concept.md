@@ -3,7 +3,7 @@ In this tutorial we will create a 2D game which belongs to the **[shoot'em up](h
 ![rtype_screenshot](https://user-images.githubusercontent.com/4105671/154448426-501bf95f-efe9-48df-ae8c-b93114a1f25a.png)
 
 # User stories
-To specify the game mechanics, we can use the notation of *"User Stories"*, provided by the Agile development methodologies. A user story is an informal, general explanation of a software feature written from the perspective of the end user. Its purpose is to articulate how a software feature will provide value to the customer. User stories are often expressed in a simple sentence, structured as follows:  
+To specify the game mechanics, we can use the notation of [*"User Stories"*](https://www.mountaingoatsoftware.com/uploads/presentations/Scrum-Video-Game-Development-IGSA-Denver-2008.pdf), provided by the Agile development methodologies. A user story is an informal, general explanation of a software feature written from the perspective of the end user. Its purpose is to articulate how a software feature will provide value to the customer. User stories are often expressed in a simple sentence, structured as follows:  
 **“As a [persona], I [want to], [so that].”**  
 where:
 - *persona*: represents a customer of the game (e.g., a player) or a developer in the production pipeline (e.g. a designer, a programmer) who benefits from this story;
