@@ -5,6 +5,10 @@ The **Copper** is a coprocessor that is used to control the Amiga's graphics sub
 Copper fetches instructions from RAM via DMA channels and can therefore operate independently from the CPU.
 
 ## Move Instruction
+
+Questa istruzione sposta un valore numerico costante in un registro dei chip custom.
+
+
 ## Wait Instruction 
 * Registri
 * Avviare la copperlist
