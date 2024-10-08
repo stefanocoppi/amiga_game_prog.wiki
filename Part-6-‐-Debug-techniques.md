@@ -1,1 +1,3 @@
-When writing code in a low-level language like Assembly, it is essential to be able to run the program step-by-step to see the state of the registers and memory and check that it is working as desired.
+When writing code in a low-level language like Assembly, it is essential to be able to run the program step-by-step to see the state of the registers and memory and check that it is working as desired. To do this, it would be possible to start the execution step by step from the beginning of the program, but it is more convenient to be able to interrupt the execution at a specific point in the source code. This point of interruption of the execution at a given line of code is called "**Breakpoint**".
+
+Usando l'estensione Amiga Assembly per Visual Studio Code, l'inserimento di un breakpoint è molto semplice: basta fare clic
