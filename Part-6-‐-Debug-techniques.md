@@ -6,3 +6,7 @@ If the line number is not shown, you can enable it by going to the File > Prefer
 The option: "Editor: Line Numbers" will appear and should be set to "on".
 
 ![Inserting a breakpoint in VS Code](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/breakpoint.png)
+
+To start the execution of the program in debug mode, press F5 or select the menu Run > Start Debugging. The execution of the program will stop at the first breakpoint and the code line will be highlighted in yellow, as shown in the following picture. In the left pane of the screen, from top to bottom, are shown: the CPU registers, the variable watch, the call stack and the disassembled memory. The "watch" area allows you to add variables whose value you want to display. The call stack shows the sequence of subroutine calls. While the disassembled memory shows the machine code corresponding to the Assembly instructions.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/debugging.png)
