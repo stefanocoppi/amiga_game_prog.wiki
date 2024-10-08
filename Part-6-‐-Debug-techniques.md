@@ -1,1 +1,1 @@
-TBC
+When writing code in a low-level language like Assembly, it is essential to be able to run the program step-by-step to see the state of the registers and memory and check that it is working as desired.
