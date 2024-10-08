@@ -1,5 +1,8 @@
 When writing code in a low-level language like Assembly, it is essential to be able to run the program step-by-step to see the state of the registers and memory and check that it is working as desired. To do this, it would be possible to start the execution step by step from the beginning of the program, but it is more convenient to be able to interrupt the execution at a specific point in the source code. This point of interruption of the execution at a given line of code is called "**Breakpoint**".
 
-Using the Amiga Assembly extension for Visual Studio Code, inserting a breakpoint is very simple: just left-click the point immediately to the left of the line number. A red dot will appear to confirm the breakpoint insertion.
+Using the Amiga Assembly extension for Visual Studio Code, inserting a breakpoint is very simple: just left-click the point immediately to the left of the line number. A red dot will appear to confirm the breakpoint insertion, as shown in the figure below.
+
+If the line number is not shown, you can enable it by going to the File > Preferences > Settings menu. In the search settings box of the settings screen, type: "line number".
+The option: "Editor: Line Numbers" will appear and should be set to "on".
 
 ![Inserting a breakpoint in VS Code](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/breakpoint.png)
