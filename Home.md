@@ -14,6 +14,7 @@ The tutorial contents will be the following:
 - The Copper and the copperlist
 - Playfield hardware
 - Blitter
+- Tiles and tilemaps
 - Scrolling Background
 - Bobs
 - Player Ship
