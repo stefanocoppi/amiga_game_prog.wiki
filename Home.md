@@ -13,7 +13,7 @@ The tutorial contents will be the following:
 - Part 6 - Debug techniques
 - Part 7 - Playfield hardware
 - Part 8 - Blitter
-- [Part 9 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-7-%E2%80%90-Scrolling-Background)
+- [Part 9 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-9-%E2%80%90-Scrolling-Background)
 - Bobs
 - Player Ship
 - Enemies
