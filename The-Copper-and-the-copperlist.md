@@ -22,7 +22,11 @@ An example of a MOVE instruction is the following, which moves the value $fff to
 
 Basically it sets the color0 of the palette to white.
 
-## Wait Instruction 
+## Wait Instruction
+
+This instruction causes Copper to wait until the raster reaches a given position.
+
+
 * Registri
 * Avviare la copperlist
 * Salvare e ripristinare la copperlist di sistema 
