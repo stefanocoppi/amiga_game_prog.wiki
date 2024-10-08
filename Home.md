@@ -9,7 +9,7 @@ The tutorial contents will be the following:
 - [Part 2 - Reference documentation](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-2:-Reference-documentation)
 - [Part 3 - Amiga hardware overview](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-3:-Amiga-hardware-overview)
 - [Part 4 - Game Concept](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-4:-Game-Concept)
-- [Part 5 -Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
+- [Part 5 - Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
 - [Part 6 - Debugger](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-6-%E2%80%90-Debugger)
 - The Copper and the copperlist
 - Graphics file formats
