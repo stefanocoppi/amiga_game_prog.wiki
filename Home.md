@@ -11,7 +11,7 @@ The tutorial contents will be the following:
 - [Part 4 - Game Concept](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-4:-Game-Concept)
 - [Part 5 -Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
 - Part 6 - Debug techniques
-- Part 7 - Scrolling Background
+- [Part 7 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-7-%E2%80%90-Scrolling-Background)
 - Part 8 - Bobs
 - Part 9 - Player Ship
 - Part 10 - Enemies
