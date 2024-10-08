@@ -13,6 +13,7 @@ The tutorial contents will be the following:
 - [Part 6 - Debugger](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-6-%E2%80%90-Debugger)
 - The Copper and the copperlist
 - Playfield hardware
+- Graphics file formats
 - Blitter
 - Tiles and tilemaps
 - Scrolling Background
