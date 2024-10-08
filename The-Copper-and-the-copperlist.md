@@ -7,7 +7,14 @@ Copper fetches instructions from RAM via DMA channels and can therefore operate 
 ## Move Instruction
 
 Questa istruzione sposta un valore numerico costante in un registro dei chip custom.
+Tutte le istruzioni sono formate da due Word consecutive.
+La prima word ha il seguente formato:
+bit 0 sempre a 0
+Bit 1-8 indirizzo del registro destinazione 
+bit 9-15 inutilizzati, settati sempre a 0
 
+La seconda word ha il seguente formato:
+bit 0-15 valore da inserire nel registto
 
 ## Wait Instruction 
 * Registri
