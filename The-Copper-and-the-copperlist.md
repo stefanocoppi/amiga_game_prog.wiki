@@ -16,6 +16,11 @@ The first word has the following format:
 The second word has the following format:
 * bit 0-15 value to be inserted into the register
 
+An example of a MOVE instruction is the following, which moves the value $fff to register $180, COLOR0:
+
+`dc.w $0180,$0fff`
+
+Basically it sets the color0 of the palette to white.
 
 ## Wait Instruction 
 * Registri
