@@ -13,17 +13,17 @@ The tutorial contents will be the following:
 - Part 6 - Debug techniques
 - Part 7 - Playfield hardware
 - Part 8 - Blitter
-- [Part 7 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-7-%E2%80%90-Scrolling-Background)
-- Part 8 - Bobs
-- Part 9 - Player Ship
-- Part 10 - Enemies
-- Part 11 - Information panel
-- Part 12 - Powerups
-- Part 13 - Bullets
-- Part 14 - Satellite
-- Part 15 - Game States
-- Part 16 - Title screen
-- Part 17 - Game over screen
-- Part 18 - End level boss
-- Part 19 - Sound
+- [Part 9 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-7-%E2%80%90-Scrolling-Background)
+- Bobs
+- Player Ship
+- Enemies
+- Information panel
+- Powerups
+- Bullets
+- Satellite
+- Game States
+- Title screen
+- Game over screen
+- End level boss
+- Sound
 
