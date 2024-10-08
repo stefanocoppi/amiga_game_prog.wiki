@@ -15,9 +15,9 @@ However, at this point it is possible to start the process seen again from the b
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/background.drawio.png)
 
-* Modalità Dual Playfield
-* Concetto di tilemap
-* Disegno di un tile
-* Disegno di una colonna di tile
-* inizializzazione dello schermo
-* scroll dello sfondo
+## Dual Playfield Mode
+## Tilemap
+## Draw a tile
+## Draw a tile column
+## Background initialization
+## Scrolling
