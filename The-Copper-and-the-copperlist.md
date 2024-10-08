@@ -36,6 +36,9 @@ The second word has the following format:
 * bits 8-14 mask used for enabling vertical comparison
 * bit 15 generally set to 1
 
+An example is the following, which waits the line $40:
+
+`dc.w $4001,$fffe`
 
 
 * Registri
