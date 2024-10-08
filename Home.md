@@ -10,10 +10,10 @@ The tutorial contents will be the following:
 - [Part 3 - Amiga hardware overview](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-3:-Amiga-hardware-overview)
 - [Part 4 - Game Concept](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-4:-Game-Concept)
 - [Part 5 -Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
-- Part 6 - Debug techniques
-- Part 7 - Playfield hardware
-- Part 8 - Blitter
-- [Part 9 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-9-%E2%80%90-Scrolling-Background)
+- Debug techniques
+- Playfield hardware
+- Blitter
+- Scrolling Background
 - Bobs
 - Player Ship
 - Enemies
