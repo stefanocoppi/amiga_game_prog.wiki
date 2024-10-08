@@ -1,6 +1,6 @@
-## Introduzione 
-Il Copper e' un coprocessore che viene usato per controllare il sottosistema grafico di Amiga. E' in grado di modificare i registri del processore grafico anche ad ogni linea di scansione dello schermo. In questo modo e' possibile mescolare più modi video sullo stesso schermo e visualizzare più colori di quelli consentiti dal modo video.
+## Introduction
 
+The **Copper** is a coprocessor that is used to control the Amiga's graphics subsystem. It is able to modify the graphics processor registers even at each scan line of the screen. In this way it is possible to mix multiple video modes on the same screen and display more colors than the video mode allows.
 
 * Istruzione Move
 * Istruzione Wait
