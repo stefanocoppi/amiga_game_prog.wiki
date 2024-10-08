@@ -11,6 +11,7 @@ The tutorial contents will be the following:
 - [Part 4 - Game Concept](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-4:-Game-Concept)
 - [Part 5 -Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
 - [Part 6 - Debugger](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-6-%E2%80%90-Debugger)
+- The Copper and the copperlist
 - Playfield hardware
 - Blitter
 - Scrolling Background
