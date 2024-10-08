@@ -41,6 +41,6 @@ An example is the following, which waits the line $40:
 `dc.w $4001,$fffe`
 
 
-* Registri
-* Avviare la copperlist
-* Salvare e ripristinare la copperlist di sistema 
+Registri
+Avviare la copperlist
+Salvare e ripristinare la copperlist di sistema 
