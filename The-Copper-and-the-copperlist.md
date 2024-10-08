@@ -25,6 +25,17 @@ Basically it sets the color0 of the palette to white.
 ## Wait Instruction
 
 This instruction causes Copper to wait until the raster reaches a given position.
+The first word has the following format:
+* bit 0 always set to 1
+* bits 1-7 horizontal position
+* bits 8-15 vertical position 
+
+The second word has the following format:
+* bit 0 always set to 0
+* bits 1-7 mask used for enabling horizontal comparison
+* bits 8-14 mask used for enabling vertical comparison
+* bit 15 generally set to 1
+
 
 
 * Registri
