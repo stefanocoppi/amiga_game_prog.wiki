@@ -40,6 +40,12 @@ An example is the following, which waits the line $40:
 
 `dc.w $4001,$fffe`
 
+The following statement is used to terminate a Copper program:
+
+`dc.w $ffff,$fffe`
+
+It tells Copper to wait for a position that doesn't exist, so Copper waits until the next vblank.
+
 
 ## Registri
 ## Avviare la copperlist
