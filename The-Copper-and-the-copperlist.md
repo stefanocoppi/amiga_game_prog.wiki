@@ -119,3 +119,12 @@ move.l $26(a6),old_cop
 
 old_cop dc.l 0
 ```
+
+At the end of our program, we will have to restore the system copperlist, by loading the contents of the old_cop variable into the COP1LC register and resetting the Copper PC, by writing to COP1JMP.
+
+```m68k
+lea    $dff000,a5
+move.l old_cop,COP1LC(a5)
+move.w #0,COP1JMP(a5)
+
+```
