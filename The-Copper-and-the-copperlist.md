@@ -9,6 +9,7 @@ Copper fetches instructions from RAM via DMA channels and can therefore operate 
 This instruction moves a constant numeric value into a custom chip register.
 All instructions consist of two consecutive words.
 The first word has the following format:
+
 * bit 0 always set to 0
 * bits 1-8 address of the destination register
 * bits 9-15 unused, always set to 0
