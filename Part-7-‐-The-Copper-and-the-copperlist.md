@@ -119,6 +119,7 @@ move.l $26(a6),old_cop
 
 old_cop dc.l 0
 ```
+In part 4 of this tutorial, we saw how to open the graphics.library and get its base address, storing it in a variable.
 
 At the end of our program, we will have to restore the system copperlist, by loading the contents of the old_cop variable into the COP1LC register and resetting the Copper PC, by writing to COP1JMP.
 
