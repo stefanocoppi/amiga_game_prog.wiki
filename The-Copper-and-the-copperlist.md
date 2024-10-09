@@ -50,6 +50,13 @@ The following statement is used to terminate a Copper program:
 It tells Copper to wait for a position that doesn't exist, so Copper waits until the next vblank. In fact the horizontal position $FF is not reachable. from the raster
 
 
-## Registri
-## Avviare la copperlist
+## The Copperlist
+
+A set of instructions for Copper is commonly called a "**Copperlist**".
+After writing a copperlist, you need to tell Copper its address. The COP1LC ($dff080) register tells Copper the address of the copperlist. There is also a second COP2LC ($dff084) register that allows you to use a second copperlist, but we will not use it.
+
+After loading the address of the copperlist into the COP1LC register, it is necessary to tell Copper to place its program counter at the beginning of the copperlist. This is done by writing any value into the COPJMP1 register ($dff088). In fact, this is a strobe register.
+In this way, at each vertical blank, Copper will execute the copperlist.
+
+
 ## Salvare e ripristinare la copperlist di sistema 
