@@ -58,5 +58,22 @@ After writing a copperlist, you need to tell Copper its address. The COP1LC ($df
 After loading the address of the copperlist into the COP1LC register, it is necessary to tell Copper to place its program counter at the beginning of the copperlist. This is done by writing any value into the COPJMP1 register ($dff088). In fact, this is a strobe register.
 In this way, at each vertical blank, Copper will execute the copperlist.
 
+Now let's try to write a very simple copperlist example, which colors the background half blue and half black.
+
+We start with a MOVE statement that loads the color blue into the COLOR0 register, which is used for the background.
+Then we need to use a WAIT statement to wait for line 150.
+At this point we use another MOVE to change the COLOR0 color of the background to black.
+We end the program with the WAIT statement to terminate.
+
+The complete copperlist is as follows:
+
+`dc.w 180,00f  ; puts blue value into COLOR0 register
+
+ dc.w 601,$fffe  ; WAIT line 150 (6)
+
+ dc.w 180,000  ; puts black value into COLOR0 register
+
+ dc.w $ffff,$fffe  ; END of copperlist`
+
 
 ## Salvare e ripristinare la copperlist di sistema 
