@@ -48,7 +48,7 @@ The following statement is used to terminate a Copper program:
 
 `dc.w $ffff,$fffe`
 
-It tells Copper to wait for a position that doesn't exist, so Copper waits until the next vblank. In fact the horizontal position $FF is not reachable. from the raster
+It tells Copper to wait for a position that doesn't exist, so Copper waits until the next vblank. In fact the horizontal position $FF is not reachable from the raster.
 
 
 ## The Copperlist
