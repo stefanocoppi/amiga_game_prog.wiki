@@ -68,11 +68,12 @@ We end the program with the WAIT statement to terminate.
 The complete copperlist is as follows:
 
 ```m68k
-dc.w $0100,$0200  ; set the lowres video mode using BPLCON0 register ($dff100)
-dc.w $0180,$000f  ; puts blue value into COLOR0 register
-dc.w $9601,$fffe  ; WAIT line 150 ($96)
-dc.w $0180,$0000  ; puts black value into COLOR0 register
-dc.w $ffff,$fffe  ; END of copperlist
+copperlist:
+             dc.w $0100,$0200  ; set the lowres video mode using BPLCON0 register ($dff100)
+             dc.w $0180,$000f  ; puts blue value into COLOR0 register
+             dc.w $9601,$fffe  ; WAIT line 150 ($96)
+             dc.w $0180,$0000  ; puts black value into COLOR0 register
+             dc.w $ffff,$fffe  ; END of copperlist
 ```
 
 Note that the first instruction enables the low resolution 320x256 video mode. This will be explained later.
@@ -98,5 +99,12 @@ In this case we will use the following syntax to allocate a chip memory segment 
 
 This directive should be placed before the copperlist.
 
+Now let's see the code needed to tell Copper where the copperlist is located and to position it at its beginning.
 
-## Salvare e ripristinare la copperlist di sistema 
+```m68k
+move.l #copperlist,$dff080 ; insert the address of our copperlist in COP1LC
+move.w          d0,$dff088 ; write any value (the content of d0 in this case) in COP1JMP to place the Copper PC at the beginning of our copperlist
+```
+
+
+## Save and restore the system copperlist 
