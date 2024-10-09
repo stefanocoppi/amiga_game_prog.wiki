@@ -108,3 +108,7 @@ move.w          d0,$dff088 ; write any value (the content of d0 in this case) in
 
 
 ## Save and restore the system copperlist 
+
+Before modifying the COP1LC register, we need to save the address of the system copperlist, so that it can be restored when our program exits.
+
+To get the address of the system copperlist, you just need to know the base address of graphics.library. The address of the system copperlist is at offset $26. This address should be saved in a variable, for example old_cop.
