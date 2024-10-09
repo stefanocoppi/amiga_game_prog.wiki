@@ -3,6 +3,7 @@
 The **Copper** is a coprocessor that is used to control the Amiga's graphics subsystem. It is able to modify the graphics processor registers even at each scan line of the screen. In this way it is possible to mix multiple video modes on the same screen and display more colors than the video mode allows.
 
 Copper fetches instructions from RAM via DMA channels and can therefore operate independently from the CPU.
+Below we will look at the two most used Copper instructions.
 
 ## Move Instruction
 
