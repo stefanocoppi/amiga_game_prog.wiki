@@ -4,6 +4,6 @@ Today it is more convenient to use a Windows software to create graphics, such a
 
 The most convenient format to use when programming in Assembly is the RAW format, which is a sequence of bytes that directly represents the graphic data, without any metadata or header.
 
-
+The VASM assembler provides a directive to include a RAW file in the source code.
 
 https://github.com/tditlu/amigeconv
