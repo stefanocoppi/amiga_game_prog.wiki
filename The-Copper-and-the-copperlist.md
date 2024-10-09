@@ -67,13 +67,36 @@ We end the program with the WAIT statement to terminate.
 
 The complete copperlist is as follows:
 
-`dc.w 180,00f  ; puts blue value into COLOR0 register
+```m68k
+dc.w $0100,$0200  ; set the lowres video mode using BPLCON0 register ($dff100)
+dc.w $0180,$000f  ; puts blue value into COLOR0 register
+dc.w $9601,$fffe  ; WAIT line 150 ($96)
+dc.w $0180,$0000  ; puts black value into COLOR0 register
+dc.w $ffff,$fffe  ; END of copperlist
+```
 
- dc.w 601,$fffe  ; WAIT line 150 (6)
+Note that the first instruction enables the low resolution 320x256 video mode. This will be explained later.
 
- dc.w 180,000  ; puts black value into COLOR0 register
+The copperlist must be stored in the Amiga's CHIP memory, the only one Copper can access.
+To do this, you need to use the VASM SECTION directive. The syntax is as follows:
 
- dc.w $ffff,$fffe  ; END of copperlist`
+`SECTION <name>,<type>`
+
+where:
+
+`<name>` is the name you want to give to the section
+
+`<type>` indicates the type of memory section:
+
+DATA_C indicates chip memory segment
+
+CODE indicates memory segment for code allocated in FAST RAM if it is available, otherwise in CHIP RAM.
+
+In this case we will use the following syntax to allocate a chip memory segment for the copperlist:
+
+`SECTION copper_segment,DATA_C`
+
+This directive should be placed before the copperlist.
 
 
 ## Salvare e ripristinare la copperlist di sistema 
