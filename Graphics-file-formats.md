@@ -6,4 +6,11 @@ The most convenient format to use when programming in Assembly is the RAW format
 
 The VASM assembler provides a directive to include a RAW file in the source code.
 
+The directive has the following syntax:
+
+`incbin <raw_filename>`
+
+
+
+
 https://github.com/tditlu/amigeconv
