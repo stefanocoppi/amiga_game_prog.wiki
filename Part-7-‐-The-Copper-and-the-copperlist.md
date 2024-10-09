@@ -24,7 +24,7 @@ An example of a MOVE instruction is the following, which moves the value $fff to
 
 `dc.w $0180,$0fff`
 
-Basically it sets the color0 of the palette to white.
+Basically it sets the first color of the palette to white.
 
 ## Wait Instruction
 
