@@ -26,3 +26,5 @@ In addition to the image graphics data, we need to export the palette. Just type
 ```
 amigeconv -f palette -p pal4 image.png image.pal
 ```
+
+This tool also allows the generation of masks for BOBs (which we will see later), export in the format required by hardware sprites, in the interleaved format.
