@@ -132,3 +132,6 @@ move.w #0,COP1JMP(a5)
 ```
 
 The complete source code for this tutorial is available [here](https://github.com/stefanocoppi/amiga_game_prog/tree/master/src/part7).
+
+The output of this tutorial example is the following:
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part7_output.png)
