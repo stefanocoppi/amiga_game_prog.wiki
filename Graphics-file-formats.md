@@ -10,7 +10,14 @@ The directive has the following syntax:
 
 `incbin <raw_filename>`
 
+But how can we export images in RAW format?
 
+On Windows there is a command line tool, called [Amigeconv](https://github.com/tditlu/amigeconv), which can be downloaded for free.
 
+Let's start to see how to use this tool.
+Suppose we have a PNG image, with 16 colors.
+To convert it to RAW format we have to type the following command, in a Windows command prompt window:
 
-https://github.com/tditlu/amigeconv
+```
+amigeconv -f bitplane -d 4 image.png image.raw
+```
