@@ -12,7 +12,7 @@ The tutorial contents will be the following:
 - [Part 5 - Take control of the Amiga hardware](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-5-:-Take-control-of-the-Amiga-hardware)
 - [Part 6 - Debugger](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-6-%E2%80%90-Debugger)
 - [Part 7 - The Copper and the copperlist](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-7-%E2%80%90-The-Copper-and-the-copperlist)
-- Graphics file formats
+- [Part 8 - Graphics file formats](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-8-%E2%80%90-Graphics-file-formats)
 - Playfield hardware
 - Blitter
 - Tiles and tilemaps
