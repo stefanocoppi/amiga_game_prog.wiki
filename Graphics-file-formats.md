@@ -21,3 +21,8 @@ To convert it to RAW format we have to type the following command, in a Windows 
 ```
 amigeconv -f bitplane -d 4 image.png image.raw
 ```
+
+In addition to the image graphics data, we need to export the palette. Just type:
+```
+amigeconv -f palette -p pal4 image.png image.pal
+```
