@@ -10,6 +10,14 @@ The directive has the following syntax:
 
 `incbin <raw_filename>`
 
+Please note that the graphic data must be loaded into the CHIP RAM, so you must create a specific section in the listing.
+```
+SECTION copper_segment,DATA_C
+
+  incbin "image.raw"
+```
+
+
 But how can we export images in RAW format?
 
 On Windows there is a command line tool, called [Amigeconv](https://github.com/tditlu/amigeconv), which can be downloaded for free.
