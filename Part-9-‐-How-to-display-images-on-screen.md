@@ -1,4 +1,4 @@
-So far the outputs of our tutorials have not been very exciting, but now we will start to show something more tangible. In fact, in this episode we will learn how to make our Amiga display a color image.
+So far the outputs of our tutorials have not been very exciting, but now we will start to show something more tangible. In fact, in this episode, we will learn how to make our Amiga display a color image.
 
 Let's start by preparing the image: the starting point is a screen of the game that we are going to create, R-Type, in 16 colors in PNG format.
 The first thing to do is to convert it to RAW format using the amigeconv tool, which we saw in the previous episodes.
