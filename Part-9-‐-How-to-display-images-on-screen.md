@@ -110,26 +110,25 @@ It is good practice to always set bit 9 of this register to 1.
 
 ## Display window size
 
-La porzione visibile dello schermo, chiamata display window, è più piccola dell'intero schermo del monitor. Di conseguenza esistono dei registri per impostare l'inizio e la fine della finestra video, rispettivamente DIWSTRT e DIWSTOP.
+The visible portion of the screen, called the display window, is smaller than the entire monitor screen. Therefore, there are registers to set the start and end of the video window, DIWSTRT and DIWSTOP respectively.
 
-| register | address | value |
-|----------|---------|-------|
-| DIWSTRT  | $dff08e | bit 8-15 vertical position                 |
-|          |         | bit 0-7 horizontal position                |
-| DIWSTOP  | $dff090 | bit 8-15 vertical position (add $1 as MSB) |
+| register | address | value                                       |
+|----------|---------|---------------------------------------------|
+| DIWSTRT  | $dff08e | bit 8-15 vertical position                  |
+|          |         | bit 0-7 horizontal position                 |
+| DIWSTOP  | $dff090 | bit 8-15 vertical position (add $1 as MSB)  |
 |          |         | bit 0-7 horizontal position (add $1 as MSB) |
 
-Normalmente un display lowres 320x256 in formato PAL ha come valori:
+Typically a 320x256 lowres display in PAL format has the following values:
 ```
 DIWSTRT  $2c81 ($81,$2c) = (129,44)
 DIWSTOP  $2cc1 ($1c1,$12c) = (449,300)
 ```
-Notiamo che ai valori di DIWSTOP va anteposto un $1 come most significant bit.
+Note that the DIWSTOP values ​​must be preceded by a $1 as the most significant bit.
 
-Esistono anche due registri per impostare la posizione iniziale e finale della lettura dei dati dalla memoria, chiamati DDFSTRT e DDFSTOP.
-I valori espressi in questi registri vanno moltiplicati per 4 per ottenere i valori in pixel.
-I valori di questi registri per un display PAL lowres sono i seguenti:
-| register | address | format                                  | default value |
+There are also two registers to set the start and end position of reading data from memory, called DDFSTRT and DDFSTOP.
+
+| register | address | format                                  | default PAL lowres value |
 |----------|---------|-----------------------------------------|---------------|
 | DDFSTRT  | $dff092 | bit 0-1: always 0                       | $38           |
 |          |         | bit 2-7: horizontal position in pixel/4 |               |
@@ -138,14 +137,14 @@ I valori di questi registri per un display PAL lowres sono i seguenti:
 |          |         | bit 2-7: horizontal position in pixel/4 |               |
 |          |         | bit 8-15: always 0                      |               |
 
-Il valore di DDFSTRT si calcola con la seguente formula:
+The value of DDFSTRT is calculated with the following formula:
 ```
 DDFSTRT = DIWSTRT.x/2 - 8
 
-In fact DIWSTRT.x = 129/2 = 64 - 8 = 56 ($38)
+In fact DIWSTRT.x = 129/2 - 8 = 64 - 8 = 56 ($38)
 ```
 
-Il valore di DDFSTOP si calcola con la seguente formula:
+The value of DDFSTOP is calculated with the following formula:
 ```
 DDFSTOP = DDFSTART + 8 * (display_window_in_word -1)
 
