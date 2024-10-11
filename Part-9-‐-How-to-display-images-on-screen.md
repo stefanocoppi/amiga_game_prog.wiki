@@ -24,13 +24,13 @@ image      incbin "image.raw"
 palette    incbin "image.pal"
 ```
 
-Now we need to understand how Amiga handles colors and then load the palette.
-
 ## Palette
+Now we need to understand how Amiga handles colors and then load the palette.
+Gli Amiga dotati dei chipset OCS/ECS hanno una palette di un massimo di 32 colori. Per impostare i colori della palette, si usano i registri denominati COLOR0 - COLOR31, che corrispondono agli indirizzi $dff180 - $dff.
 
-Now let's see how Amiga displays images.
 
 ## Bitplanes
+Now let's see how Amiga displays images.
 
 ## Video window size
 
