@@ -1,20 +1,20 @@
-Finora gli output dei nostri tutorial non erano molto emozionanti, ma adesso inizieremo a mostrare qualcosa di più tangibile. Infatti in questa puntata impareremo a far visualizzare un'immagine a colori al nostro Amiga.
+So far the outputs of our tutorials have not been very exciting, but now we will start to show something more tangible. In fact, in this episode we will learn how to make our Amiga display a color image.
 
-Cominciamo con preparare l'immagine: la base di partenza è una schermata del gioco che andremo a creare, R-Type, in 16 colori in formato PNG.
-La prima cosa da fare è convertirla in formato RAW usando il tool amigeconv, che abbiamo visto nelle puntate precedenti.
-Quindi dobbiamo digitare:
+Let's start by preparing the image: the starting point is a screen of the game that we are going to create, R-Type, in 16 colors in PNG format.
+The first thing to do is to convert it to RAW format using the amigeconv tool, which we saw in the previous episodes.
+So we have to type:
 
 ```
 amigeconv -f bitplane -d 4 image.png image.raw
 ```
 
-Dobbiamo anche estrarre i dati della palette, usando il seguente comando:
+We also need to extract the palette data, using the following command:
 
 ```
 amigeconv -f palette -p pal4 -c 16 image.png image.pal
 ```
 
-Per caricare in memoria l'immagine e la palette usiamo la direttiva `incbin `dell'Assembler VASM. Tuttavia dobbiamo ricordarci che i dati grafici vanno caricati in un segmento di memoria CHIP RAM, dichiarato usando la direttiva `section`.
+To load the image and palette into memory we use the VASM Assembler `incbin` directive. However we must remember that the graphic data must be loaded into a CHIP RAM memory segment, declared using the `section` directive.
 
 
 ```m68k
@@ -24,15 +24,15 @@ image      incbin "image.raw"
 palette    incbin "image.pal"
 ```
 
-Adesso dobbiamo capire come Amiga gestisce i colori e poi caricare la palette.
+Now we need to understand how Amiga handles colors and then load the palette.
 
 ## Palette
 
-Adesso vediamo come fa Amiga a visualizzare le immagini.
+Now let's see how Amiga displays images.
 
 ## Bitplanes
 
-## Dimensioni della finestra video
+## Video window size
 
 
 
