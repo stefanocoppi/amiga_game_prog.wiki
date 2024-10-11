@@ -150,3 +150,41 @@ DDFSTOP = DDFSTART + 8 * (display_window_in_word -1)
 
 In fact we have DDFSTOP = $38 + 8*(20 -1) = $38 + $98 = $D0
 ```
+
+## Let's complete the copperlist
+
+Now we can complete the copperlist to make this example work. We need to add settings to set the number of bitplanes, the size of the display window and data fetch, and the pointers to the bitplanes. The copperlist becomes the following:
+
+```m68k
+               section graphics,DATA_C
+               ...........
+
+copperlist:
+cop_palette:
+               dc.w $0180,0 ; COLOR0
+               dc.w $0182,0 ; COLOR1
+               dc.w $0184,0 ; COLOR2
+               dc.w $0186,0 ; COLOR3
+               dc.w $0188,0 ; COLOR4
+               dc.w $018a,0 ; COLOR5
+               dc.w $018c,0 ; COLOR6
+               dc.w $018e,0 ; COLOR7
+               dc.w $0190,0 ; COLOR8
+               dc.w $0192,0 ; COLOR9
+               dc.w $0194,0 ; COLOR10
+               dc.w $0196,0 ; COLOR11
+               dc.w $0198,0 ; COLOR12
+               dc.w $019a,0 ; COLOR13
+               dc.w $019c,0 ; COLOR14
+               dc.w $019e,0 ; COLOR15
+
+               dc.w $ffff,$fffe  ; END of copperlist
+```
+
+To initialize the bitplane pointers, we will write a routine that we can reuse:
+
+```m68k
+```
+
+Now we can finally put it all together like in this listing.
+If you run the program in the listing, you will get the following output, until you press the left mouse button to exit.
