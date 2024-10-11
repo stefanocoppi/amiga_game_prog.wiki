@@ -166,7 +166,7 @@ In fact we have DDFSTOP = $38 + 8*(20 -1) = $38 + $98 = $D0
 
 ## Let's complete the copperlist
 
-Now we can complete the copperlist to make this example work. We need to add settings to set the number of bitplanes, the size of the display window and data fetch, and the pointers to the bitplanes. The copperlist becomes the following:
+Now we can complete the copperlist to make this example work. We need to set the number of bitplanes, the size of the display window and data fetch, and to add the bitplanes pointers. The copperlist becomes the following:
 
 ```m68k
          SECTION    graphics_data,DATA_C                       ; segment loaded in CHIP RAM
