@@ -94,7 +94,7 @@ To know the color of a pixel, we must:
 1. calculate the index N of the color in the palette
 2. Read the element N of the palette
 
-To calculate the index N of a pixel, simply read the value of the pixel in the various bitplanes and write them down, starting from the bitplane with the highest index, which will correspond to the most significant digit of the bit.
+To calculate the index N of a pixel, simply read the value of the pixel in the various bitplanes and write them down, starting from the bitplane with the highest index, which will correspond to the most significant digit of the index.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/bitplanes1.png)
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/bitplanes2.png)
