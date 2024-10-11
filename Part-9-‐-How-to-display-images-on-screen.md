@@ -219,7 +219,7 @@ init_bplpointers:
          rts 
 ```
 
-Now we can finally put it all together like in this listing.
+Now we can finally put it all together like in this [listing](https://github.com/stefanocoppi/amiga_game_prog/blob/master/src/part9/part9.s).
 If you run the program in the listing, you will get the following output, until you press the left mouse button to exit.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part9_output.png)
