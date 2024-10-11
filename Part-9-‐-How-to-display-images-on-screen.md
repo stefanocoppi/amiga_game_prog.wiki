@@ -80,23 +80,30 @@ load_palette:
 
 ## Bitplanes
 Now let's see how Amiga displays images.
-Il processore video di Amiga legge le informazioni dell'immagine dalla memoria e pilota il pennello elettronico per disegnare l'immagine sullo schermo del monitor. Un'immagine sullo schermo viene formata muovendo il pennello elettronico da destra verso sinistra, una linea per volta dall'alto verso il basso. Questo processo viene ripetuto 50 volte al secondo nel sistema europeo PAL.
-Ma come vengono codificate le immagini in memoria? Viene usato il concetto di **Bitplane**. Un bitplane non è altro che una matrice di bit, avente come dimensioni quelle della risoluzione dello schermo. Ad esempio se abbiamo uno schermo in bassa risoluzione a 320x256 pixel, sarà rappresentato da un bitplane formato da 256 righe di 320 bit ciascuna ovvero 40 bytes. Con un solo bitplane possiamo visualizzare immagini a due soli colori, infatti i bit a zero rappresenteranno pixel colorati con il primo colore della palette (registro COLOR0), mentre quelli ad 1 rappresenteranno pixel colorati con il secondo colore della palette (COLOR1).
 
-A questo punto la domanda potrebbe essere: come facciamo a rappresentare immagini a più di 2 colori? La risposta è usando più bitplanes. Infatti se abbiamo 2 bitplane, abbiamo 2^2=4 combinazioni, corrispondenti ai primi 4 colori della palette.
-Per conoscere il colore di un pixel, dobbiamo:
-1. calcolare l'indice N del colore nella palette
-2. Leggere l'elemento N della palette
-Per calcolare l'indice N di un pixel basta leggere il valore del pixel nei vari bitplane e scriverli di seguito, partendo dal bitplane ad indice più alto, che corrisponderà alla cifra più significativa del bit.
-Quindi con 3 bitplanes, potremo visualizzare 2^3=8 colori diversi, mentre con 4 bitplanes i colori saranno 2^4=16 e cosi con 5 bitplanes avremo 2^5=32 colori diversi. I chipset OCS/ECS supportano un massimo di 5 bitplanes. Il chipset AGA supporta fino ad 8 bitplanes.
-I bitplanes vengono memorizzati normalmente uno di seguito all'altro.
-Quindi nel caso della nostra immagine di risoluzione 320x256 pixel a 16 colori, un bitplane è formato da 256 righe di 320 bit (40 bytes) ciascuna, con una dimensione totale di 10240 bytes. Avendo 16 colori, dovremo usare 4 bitplanes. Quindi avremo prima 10240 bytes che rappresentano il bitplane0, poi altrettanti 10240 bytes del bitplane1, 10240 bytes del bitplane2 e 10240 bytes del bitplane3. In totale l'immagine occupa 10240*4 = 40960 bytes, che deve essere pari alla dimensione del file nel formato raw che abbiamo incluso. In questo caso l'immagine è stata preparata nel formato bitplane dal tool di conversione.
+The Amiga video processor reads the image information from memory and drives the electronic beam (raster) to draw the image on the monitor screen. An image on the screen is formed by moving the electronic beam from left to right, one line at a time from top to bottom. This process is repeated 50 times per second in the European PAL system or 60 times on NTSC systems.
+But how are images encoded in memory? The concept of **Bitplane** is used. A bitplane is nothing more than a matrix of bits, having the same dimensions as the screen resolution. For example, if we have a low-resolution screen of 320x256 pixels, it will be represented by a bitplane made up of 256 lines of 320 bits each, or 40 bytes. With a single bitplane we can display images with only two colors, in fact the zero bits will represent pixels colored with the first color of the palette (COLOR0 register), while the 1 bits will represent pixels colored with the second color of the palette (COLOR1).
 
-Esiste un altro modo di memorizzare i bitplane: quello INTERLEAVED ovvero viene memorizzata la prima riga del bitplane0, prima riga del bitplane1, ..., prima riga del bitplane3, seconda riga del bitplane0, seconda riga del bitplane1, etc... Questo formato viene gestito sempre dal tool amigeconv che abbiamo usato, tuttavia non lo useremo in questi tutorial.
+At this point the question might be: how do we represent images with more than 2 colors? The answer is using more bitplanes. In fact if we have 2 bitplanes, we have 2^2=4 combinations, corresponding to the first 4 colors of the palette.
+To know the color of a pixel, we must:
+1. calculate the index N of the color in the palette
+2. Read the element N of the palette
 
+To calculate the index N of a pixel, simply read the value of the pixel in the various bitplanes and write them down, starting from the bitplane with the highest index, which will correspond to the most significant digit of the bit.
+So with 3 bitplanes, we can display 2^3=8 different colors, while with 4 bitplanes the colors will be 2^4=16 and so with 5 bitplanes we will have 2^5=32 different colors. The OCS/ECS chipsets support a maximum of 5 bitplanes. The AGA chipset supports up to 8 bitplanes.
+The bitplanes are normally stored one after the other.
+So in the case of our 320x256 pixel resolution image with 16 colors, a bitplane is made up of 256 rows of 320 bits (40 bytes) each, with a total size of 10240 bytes. Having 16 colors, we will have to use 4 bitplanes. So we will first have 10240 bytes representing bitplane0, then 10240 bytes of bitplane1, 10240 bytes of bitplane2 and 10240 bytes of bitplane3. In total the image takes up 10240*4 = 40960 bytes, which must be equal to the size of the file in the raw format that we included. In this case the image was prepared in bitplane format by the conversion tool.
 
+There is another way to store bitplanes: the INTERLEAVED one, that is, the first line of bitplane0 is stored, the first line of bitplane1, ..., the first line of bitplane3, the second line of bitplane0, the second line of bitplane1, etc... This format is always managed by the amigeconv tool that we used, however we will not use it in these tutorials.
 
+At this point we have understood how an image is organized in memory and how it is drawn on the screen. But we still do not know how to tell the video processor where to read the image from in memory. There are registers called BPLxPT that contain the memory address of the various bitplanes.
 
+| Register | Address |          |
+|----------|---------|----------|
+| BPL0PT   | $dff0e0 | bitplane0|
+
+How do you specify the number of bitplanes to use? There is the BPLCON0 register, whose bits 12-14 indicate the number of active bitplanes.
+It is good practice to always set bit 9 of this register to 1.
 
 ## Video window size
 
