@@ -25,7 +25,7 @@ palette    incbin "image.pal"
 ```
 
 ## Palette
-Now we need to understand how Amiga handles colors and then load the palette.
+Now we need to understand how Amiga handles colors and then load the palette into memory.
 Amigas with OCS/ECS chipsets have a palette of up to 32 colors. To set the colors of the palette, the registers called COLOR0 - COLOR31 are used, which correspond to the addresses $dff180 - $dff1be. The value to be written in the register has the following format:
 
 | Bit 15-12 | Bit 11-8 | Bit 7-4 | Bit 3-0 |
