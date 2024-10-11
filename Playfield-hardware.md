@@ -3,3 +3,8 @@ Finora gli output dei nostri tutorial non erano molto emozionanti, ma adesso ini
 Cominciamo con preparare l'immagine: la base di partenza è una schermata del gioco che andremo a creare, R-Type, in 16 colori in formato PNG.
 La prima cosa da fare è convertirla in formato RAW usando il tool amigeconv, che abbiamo visto nelle puntate precedenti.
 Quindi dobbiamo digitare:
+
+```
+amigeconv -f bitplane -d 4 image.png image.raw
+```
+
