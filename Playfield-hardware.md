@@ -8,3 +8,9 @@ Quindi dobbiamo digitare:
 amigeconv -f bitplane -d 4 image.png image.raw
 ```
 
+Dobbiamo anche estrarre i dati della palette, usando il seguente comando:
+
+```
+amigeconv -f palette -p pal4 -c 16 image.png image.pal
+```
+
