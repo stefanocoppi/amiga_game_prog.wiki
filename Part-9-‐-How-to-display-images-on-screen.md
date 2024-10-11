@@ -36,11 +36,11 @@ Come abbiamo visto nella lezione sul Copper, per impostare il valore dei registr
 Iniziamo quindi a crearne una, sempre nel segmento di memoria CHIP creato in precedenza:
 
 ```m68k
-           section graphics,DATA_C
-           ...........
+               section graphics,DATA_C
+               ...........
 
 copperlist:
-palette:
+cop_palette:
                dc.w $0180,0 ; COLOR0
                dc.w $0182,0 ; COLOR1
                dc.w $0184,0 ; COLOR2
@@ -59,6 +59,21 @@ palette:
                dc.w $019e,0 ; COLOR15
 
                dc.w $ffff,$fffe  ; END of copperlist
+```
+
+Adesso dobbiamo creare una routine che carica i dati della palette dalla memoria nella copperlist.
+
+```m68k
+NUM_COLORS EQU 16
+
+load_palette:
+        lea palette,a0              ; puntatore ai dati della palette in memoria
+        lea cop_palette+2,a1        ; puntatore ai dati della palette nella copperlist
+        moveq #NUM_COLORS-1,d7      ; numero di ripetizioni del loop
+.loop:  move.w (a0)+,(a1)           ; copia il valore del colore da memoria alla copperlist
+        add.w #4,a1                 ; punta al prossimo valore nella copperlist
+        dbra .loop,d7               ; ripete il loop NUM_COLORS-1 volte
+        rts
 ```
 
 
