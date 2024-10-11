@@ -24,3 +24,16 @@ image      incbin "image.raw"
 palette    incbin "image.pal"
 ```
 
+Adesso dobbiamo capire come Amiga gestisce i colori e poi caricare la palette.
+
+## Palette
+
+Adesso vediamo come fa Amiga a visualizzare le immagini.
+
+## Bitplanes
+
+## Dimensioni della finestra video
+
+
+
+
