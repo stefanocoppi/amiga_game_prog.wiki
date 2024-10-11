@@ -1,0 +1,5 @@
+Finora gli output dei nostri tutorial non erano molto emozionanti, ma adesso inizieremo a mostrare qualcosa di più tangibile. Infatti in questa puntata impareremo a far visualizzare un'immagine a colori al nostro Amiga.
+
+Cominciamo con preparare l'immagine: la base di partenza è una schermata del gioco che andremo a creare, R-Type, in 16 colori in formato PNG.
+La prima cosa da fare è convertirla in formato RAW usando il tool amigeconv, che abbiamo visto nelle puntate precedenti.
+Quindi dobbiamo digitare:
