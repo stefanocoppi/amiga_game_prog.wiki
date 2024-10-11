@@ -83,6 +83,21 @@ Now let's see how Amiga displays images.
 Il processore video di Amiga legge le informazioni dell'immagine dalla memoria e pilota il pennello elettronico per disegnare l'immagine sullo schermo del monitor. Un'immagine sullo schermo viene formata muovendo il pennello elettronico da destra verso sinistra, una linea per volta dall'alto verso il basso. Questo processo viene ripetuto 50 volte al secondo nel sistema europeo PAL.
 Ma come vengono codificate le immagini in memoria? Viene usato il concetto di **Bitplane**. Un bitplane non è altro che una matrice di bit, avente come dimensioni quelle della risoluzione dello schermo. Ad esempio se abbiamo uno schermo in bassa risoluzione a 320x256 pixel, sarà rappresentato da un bitplane formato da 256 righe di 320 bit ciascuna ovvero 40 bytes. Con un solo bitplane possiamo visualizzare immagini a due soli colori, infatti i bit a zero rappresenteranno pixel colorati con il primo colore della palette (registro COLOR0), mentre quelli ad 1 rappresenteranno pixel colorati con il secondo colore della palette (COLOR1).
 
+A questo punto la domanda potrebbe essere: come facciamo a rappresentare immagini a più di 2 colori? La risposta è usando più bitplanes. Infatti se abbiamo 2 bitplane, abbiamo 2^2=4 combinazioni, corrispondenti ai primi 4 colori della palette.
+Per conoscere il colore di un pixel, dobbiamo:
+1. calcolare l'indice N del colore nella palette
+2. Leggere l'elemento N della palette
+Per calcolare l'indice N di un pixel basta leggere il valore del pixel nei vari bitplane e scriverli di seguito, partendo dal bitplane ad indice più alto, che corrisponderà alla cifra più significativa del bit.
+Quindi con 3 bitplanes, potremo visualizzare 2^3=8 colori diversi, mentre con 4 bitplanes i colori saranno 2^4=16 e cosi con 5 bitplanes avremo 2^5=32 colori diversi. I chipset OCS/ECS supportano un massimo di 5 bitplanes. Il chipset AGA supporta fino ad 8 bitplanes.
+I bitplanes vengono memorizzati normalmente uno di seguito all'altro.
+Quindi nel caso della nostra immagine di risoluzione 320x256 pixel a 16 colori, un bitplane è formato da 256 righe di 320 bit (40 bytes) ciascuna, con una dimensione totale di 10240 bytes. Avendo 16 colori, dovremo usare 4 bitplanes. Quindi avremo prima 10240 bytes che rappresentano il bitplane0, poi altrettanti 10240 bytes del bitplane1, 10240 bytes del bitplane2 e 10240 bytes del bitplane3. In totale l'immagine occupa 10240*4 = 40960 bytes, che deve essere pari alla dimensione del file nel formato raw che abbiamo incluso. In questo caso l'immagine è stata preparata nel formato bitplane dal tool di conversione.
+
+Esiste un altro modo di memorizzare i bitplane: quello INTERLEAVED ovvero viene memorizzata la prima riga del bitplane0, prima riga del bitplane1, ..., prima riga del bitplane3, seconda riga del bitplane0, seconda riga del bitplane1, etc... Questo formato viene gestito sempre dal tool amigeconv che abbiamo usato, tuttavia non lo useremo in questi tutorial.
+
+
+
+
+
 ## Video window size
 
 
