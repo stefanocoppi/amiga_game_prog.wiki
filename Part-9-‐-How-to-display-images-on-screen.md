@@ -57,6 +57,8 @@ palette:
                dc.w $019a,0 ; COLOR13
                dc.w $019c,0 ; COLOR14
                dc.w $019e,0 ; COLOR15
+
+               dc.w $ffff,$fffe  ; END of copperlist
 ```
 
 
