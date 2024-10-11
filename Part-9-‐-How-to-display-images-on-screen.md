@@ -26,14 +26,15 @@ palette    incbin "image.pal"
 
 ## Palette
 Now we need to understand how Amiga handles colors and then load the palette.
-Gli Amiga dotati dei chipset OCS/ECS hanno una palette di un massimo di 32 colori. Per impostare i colori della palette, si usano i registri denominati COLOR0 - COLOR31, che corrispondono agli indirizzi $dff180 - $dff1be. Il valore da scrivere nel registro ha il seguente formato:
+Amigas with OCS/ECS chipsets have a palette of up to 32 colors. To set the colors of the palette, the registers called COLOR0 - COLOR31 are used, which correspond to the addresses $dff180 - $dff1be. The value to be written in the register has the following format:
+
 | Bit 15-12 | Bit 11-8 | Bit 7-4 | Bit 3-0 |
 |-----------|----------|---------|---------|
 | Not used  | Red      | Green   | Blue    |
 
-Quindi in tutto avremo 12 bit per definire il colore, quindi Amiga può visualizzare 2^12 = 4096 colori diversi.
-Come abbiamo visto nella lezione sul Copper, per impostare il valore dei registri dei chip custom usiamo l'istruzione MOVE del Copper, creando una copperlist.
-Iniziamo quindi a crearne una, sempre nel segmento di memoria CHIP creato in precedenza:
+In total we will have 12 bits to define the color, so Amiga can display 2^12 = 4096 different colors.
+As we saw in the lesson on Copper, to set the value of the custom chip registers we use the Copper MOVE instruction, creating a copperlist.
+So let's start creating one, always in the CHIP memory segment created previously:
 
 ```m68k
                section graphics,DATA_C
@@ -61,18 +62,18 @@ cop_palette:
                dc.w $ffff,$fffe  ; END of copperlist
 ```
 
-Adesso dobbiamo creare una routine che carica i dati della palette dalla memoria nella copperlist.
+Now we need to create a routine that loads the palette data from memory into the copperlist.
 
 ```m68k
 NUM_COLORS EQU 16
 
 load_palette:
-        lea palette,a0              ; puntatore ai dati della palette in memoria
-        lea cop_palette+2,a1        ; puntatore ai dati della palette nella copperlist
-        moveq #NUM_COLORS-1,d7      ; numero di ripetizioni del loop
-.loop:  move.w (a0)+,(a1)           ; copia il valore del colore da memoria alla copperlist
-        add.w #4,a1                 ; punta al prossimo valore nella copperlist
-        dbra .loop,d7               ; ripete il loop NUM_COLORS-1 volte
+        lea palette,a0              ; pointer to palette data in memory
+        lea cop_palette+2,a1        ; pointer to palette data in copperlist
+        moveq #NUM_COLORS-1,d7      ; number of loop iterations
+.loop:  move.w (a0)+,(a1)           ; copy color value from memory to copperlist
+        add.w #4,a1                 ; point to the next value in the copperlist
+        dbra .loop,d7               ; repeats the loop (NUM_COLORS-1) times
         rts
 ```
 
