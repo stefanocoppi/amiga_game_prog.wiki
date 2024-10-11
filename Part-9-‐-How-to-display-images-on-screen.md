@@ -40,7 +40,23 @@ Iniziamo quindi a crearne una, sempre nel segmento di memoria CHIP creato in pre
            ...........
 
 copperlist:
-               dc.w   
+palette:
+               dc.w $0180,0 ; COLOR0
+               dc.w $0182,0 ; COLOR1
+               dc.w $0184,0 ; COLOR2
+               dc.w $0186,0 ; COLOR3
+               dc.w $0188,0 ; COLOR4
+               dc.w $018a,0 ; COLOR5
+               dc.w $018c,0 ; COLOR6
+               dc.w $018e,0 ; COLOR7
+               dc.w $0190,0 ; COLOR8
+               dc.w $0192,0 ; COLOR9
+               dc.w $0194,0 ; COLOR10
+               dc.w $0196,0 ; COLOR11
+               dc.w $0198,0 ; COLOR12
+               dc.w $019a,0 ; COLOR13
+               dc.w $019c,0 ; COLOR14
+               dc.w $019e,0 ; COLOR15
 ```
 
 
