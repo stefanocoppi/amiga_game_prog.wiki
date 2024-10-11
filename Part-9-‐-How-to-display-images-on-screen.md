@@ -80,6 +80,8 @@ load_palette:
 
 ## Bitplanes
 Now let's see how Amiga displays images.
+Il processore video di Amiga legge le informazioni dell'immagine dalla memoria e pilota il pennello elettronico per disegnare l'immagine sullo schermo del monitor. Un'immagine sullo schermo viene formata muovendo il pennello elettronico da destra verso sinistra, una linea per volta dall'alto verso il basso. Questo processo viene ripetuto 50 volte al secondo nel sistema europeo PAL.
+Ma come vengono codificate le immagini in memoria? Viene usato il concetto di **Bitplane**. Un bitplane non è altro che una matrice di bit, avente come dimensioni quelle della risoluzione dello schermo. Ad esempio se abbiamo uno schermo in bassa risoluzione a 320x256 pixel, sarà rappresentato da un bitplane formato da 256 righe di 320 bit ciascuna ovvero 40 bytes. Con un solo bitplane possiamo visualizzare immagini a due soli colori, infatti i bit a zero rappresenteranno pixel colorati con il primo colore della palette (registro COLOR0), mentre quelli ad 1 rappresenteranno pixel colorati con il secondo colore della palette (COLOR1).
 
 ## Video window size
 
