@@ -14,7 +14,7 @@ We also need to extract the palette data, using the following command:
 amigeconv -f palette -p pal4 -c 16 image.png image.pal
 ```
 
-To load the image and palette into memory we use the VASM Assembler `incbin` directive. However we must remember that the graphic data must be loaded into a CHIP RAM memory segment, declared using the `section` directive.
+To load the image and palette into memory we use the VASM Assembler `incbin` directive. However, we must remember that the graphic data must be loaded into a CHIP RAM memory segment, declared using the `section` directive.
 
 
 ```m68k
