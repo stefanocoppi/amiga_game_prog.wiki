@@ -67,14 +67,18 @@ Now we need to create a routine that loads the palette data from memory into the
 ```m68k
 NUM_COLORS EQU 16
 
+;******************************************************************************************************************************************
+; Load palette into copperlist
+;******************************************************************************************************************************************
 load_palette:
-        lea palette,a0              ; pointer to palette data in memory
-        lea cop_palette+2,a1        ; pointer to palette data in copperlist
-        moveq #NUM_COLORS-1,d7      ; number of loop iterations
-.loop:  move.w (a0)+,(a1)           ; copy color value from memory to copperlist
-        add.w #4,a1                 ; point to the next value in the copperlist
-        dbra .loop,d7               ; repeats the loop (NUM_COLORS-1) times
-        rts
+         lea        palette,a0                                 ; pointer to palette data in memory
+         lea        cop_palette+2,a1                           ; pointer to palette data in copperlist
+         moveq      #NUM_COLORS-1,d7                           ; number of loop iterations
+.loop:   move.w     (a0)+,(a1)                                 ; copy color value from memory to copperlist
+         add.w      #4,a1                                      ; point to the next value in the copperlist
+         dbra       d7,.loop                                   ; repeats the loop (NUM_COLORS-1) times
+
+         rts
 ```
 
 
