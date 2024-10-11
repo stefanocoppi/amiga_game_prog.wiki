@@ -98,15 +98,56 @@ There is another way to store bitplanes: the INTERLEAVED one, that is, the first
 
 At this point we have understood how an image is organized in memory and how it is drawn on the screen. But we still do not know how to tell the video processor where to read the image from in memory. There are registers called BPLxPT that contain the memory address of the various bitplanes.
 
-| Register | Address |          |
-|----------|---------|----------|
-| BPL0PT   | $dff0e0 | bitplane0|
+| Register | Address |           |
+|----------|---------|-----------|
+| BPL0PT   | $dff0e0 | bitplane0 |
+| BPL1PT   | $dff0e4 | bitplane1 |
+| BPL2PT   | $dff0e8 | bitplane2 |
+| BPL3PT   | $dff0ec | bitplane3 |
 
-How do you specify the number of bitplanes to use? There is the BPLCON0 register, whose bits 12-14 indicate the number of active bitplanes.
+How do you specify the number of bitplanes to use? There is the BPLCON0 ($dff100) register, whose bits 12-14 indicate the number of active bitplanes.
 It is good practice to always set bit 9 of this register to 1.
 
-## Video window size
+## Display window size
 
+La porzione visibile dello schermo, chiamata display window, è più piccola dell'intero schermo del monitor. Di conseguenza esistono dei registri per impostare l'inizio e la fine della finestra video, rispettivamente DIWSTRT e DIWSTOP.
 
+| register | address | value |
+|----------|---------|-------|
+| DIWSTRT  | $dff08e | bit 8-15 vertical position                 |
+|          |         | bit 0-7 horizontal position                |
+| DIWSTOP  | $dff090 | bit 8-15 vertical position (add $1 as MSB) |
+|          |         | bit 0-7 horizontal position (add $1 as MSB) |
 
+Normalmente un display lowres 320x256 in formato PAL ha come valori:
+```
+DIWSTRT  $2c81 ($81,$2c) = (129,44)
+DIWSTOP  $2cc1 ($1c1,$12c) = (449,300)
+```
+Notiamo che ai valori di DIWSTOP va anteposto un $1 come most significant bit.
 
+Esistono anche due registri per impostare la posizione iniziale e finale della lettura dei dati dalla memoria, chiamati DDFSTRT e DDFSTOP.
+I valori espressi in questi registri vanno moltiplicati per 4 per ottenere i valori in pixel.
+I valori di questi registri per un display PAL lowres sono i seguenti:
+| register | address | format                                  | default value |
+|----------|---------|-----------------------------------------|---------------|
+| DDFSTRT  | $dff092 | bit 0-1: always 0                       | $38           |
+|          |         | bit 2-7: horizontal position in pixel/4 |               |
+|          |         | bit 8-15: always 0                      |               |
+| DDFSTOP  | $dff094 | bit 0-1: always 0                       | $D0           |       
+|          |         | bit 2-7: horizontal position in pixel/4 |               |
+|          |         | bit 8-15: always 0                      |               |
+
+Il valore di DDFSTRT si calcola con la seguente formula:
+```
+DDFSTRT = DIWSTRT.x/2 - 8
+
+In fact DIWSTRT.x = 129/2 = 64 - 8 = 56 ($38)
+```
+
+Il valore di DDFSTOP si calcola con la seguente formula:
+```
+DDFSTOP = DDFSTART + 8 * (display_window_in_word -1)
+
+In fact we have DDFSTOP = $38 + 8*(20 -1) = $38 + $98 = $D0
+```
