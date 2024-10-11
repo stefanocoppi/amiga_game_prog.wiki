@@ -13,7 +13,7 @@ The tutorial contents will be the following:
 - [Part 6 - Debugger](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-6-%E2%80%90-Debugger)
 - [Part 7 - The Copper and the copperlist](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-7-%E2%80%90-The-Copper-and-the-copperlist)
 - [Part 8 - Graphics file formats](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-8-%E2%80%90-Graphics-file-formats)
-- Part 9 - How to display images on screen
+- [Part 9 - How to display images on screen](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-9-%E2%80%90-How-to-display-images-on-screen)
 - Blitter
 - Tiles and tilemaps
 - Scrolling Background
