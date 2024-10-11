@@ -67,9 +67,7 @@ Now we need to create a routine that loads the palette data from memory into the
 ```m68k
 NUM_COLORS EQU 16
 
-;******************************************************************************************************************************************
-; Load palette into copperlist
-;******************************************************************************************************************************************
+
 load_palette:
          lea        palette,a0                                 ; pointer to palette data in memory
          lea        cop_palette+2,a1                           ; pointer to palette data in copperlist
@@ -171,34 +169,54 @@ In fact we have DDFSTOP = $38 + 8*(20 -1) = $38 + $98 = $D0
 Now we can complete the copperlist to make this example work. We need to add settings to set the number of bitplanes, the size of the display window and data fetch, and the pointers to the bitplanes. The copperlist becomes the following:
 
 ```m68k
-               section graphics,DATA_C
-               ...........
+         SECTION    graphics_data,DATA_C                       ; segment loaded in CHIP RAM
 
-copperlist:
+image    incbin     "image.raw"
+palette  incbin     "image.pal"
+
+copperlist:  
+         dc.w       DIWSTRT,$2c81                              ; display window start at ($81,$2c)
+         dc.w       DIWSTOP,$2cc1                              ; display window stop at ($1c1,$12c)
+         dc.w       DDFSTRT,$38                                ; display data fetch start at $38
+         dc.w       DDFSTOP,$d0                                ; display data fetch stop at $d0
+         dc.w       BPLCON1,0                                          
+         dc.w       BPLCON2,0                                             
+         dc.w       BPL1MOD,0                                             
+         dc.w       BPL2MOD,0                                             
+
+         dc.w       BPLCON0,$4200                              ; 4 bitplane lowres video mode
+ 
 cop_palette:
-               dc.w $0180,0 ; COLOR0
-               dc.w $0182,0 ; COLOR1
-               dc.w $0184,0 ; COLOR2
-               dc.w $0186,0 ; COLOR3
-               dc.w $0188,0 ; COLOR4
-               dc.w $018a,0 ; COLOR5
-               dc.w $018c,0 ; COLOR6
-               dc.w $018e,0 ; COLOR7
-               dc.w $0190,0 ; COLOR8
-               dc.w $0192,0 ; COLOR9
-               dc.w $0194,0 ; COLOR10
-               dc.w $0196,0 ; COLOR11
-               dc.w $0198,0 ; COLOR12
-               dc.w $019a,0 ; COLOR13
-               dc.w $019c,0 ; COLOR14
-               dc.w $019e,0 ; COLOR15
+         dc.w       COLOR00,0,COLOR01,0,COLOR02,0,COLOR03,0
+         dc.w       COLOR04,0,COLOR05,0,COLOR06,0,COLOR07,0
+         dc.w       COLOR08,0,COLOR09,0,COLOR10,0,COLOR11,0
+         dc.w       COLOR12,0,COLOR13,0,COLOR14,0,COLOR15,0
+         
+bplpointers:
+         dc.w       BPL1PTH,$0000,BPL1PTL,$0000
+         dc.w       BPL2PTH,$0000,BPL2PTL,$0000
+         dc.w       BPL3PTH,$0000,BPL3PTL,$0000
+         dc.w       BPL4PTH,$0000,BPL4PTL,$0000
 
-               dc.w $ffff,$fffe  ; END of copperlist
+         dc.w       $ffff,$fffe                                ; end of copperlist
 ```
 
 To initialize the bitplane pointers, we will write a routine that we can reuse:
 
 ```m68k
+init_bplpointers:
+         move.l     #image,d0                                  ; address of image in d0
+         lea        bplpointers,a1                             ; bitplane pointers in a1
+         move.l     #(N_PLANES-1),d1                           ; number of loop iterations in d1
+.loop:
+         move.w     d0,6(a1)                                   ; copy low word of image address into BPLxPTL (low word of BPLxPT)
+         swap       d0                                         ; swap high and low word of image address
+         move.w     d0,2(a1)                                   ; copy high word of image address into BPLxPTH (high word of BPLxPT)
+         swap       d0                                         ; resets d0 to the initial condition
+         add.l      #PLF_PLANE_SIZE,d0                         ; point to the next bitplane
+         add.l      #8,a1                                      ; point to next bplpointer
+         dbra       d1,.loop                                   ; repeats the loop for all planes
+         rts 
 ```
 
 Now we can finally put it all together like in this listing.
