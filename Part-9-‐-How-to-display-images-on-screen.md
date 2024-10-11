@@ -93,6 +93,10 @@ To know the color of a pixel, we must:
 2. Read the element N of the palette
 
 To calculate the index N of a pixel, simply read the value of the pixel in the various bitplanes and write them down, starting from the bitplane with the highest index, which will correspond to the most significant digit of the bit.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/bitplanes1.png)
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/bitplanes2.png)
+
 So with 3 bitplanes, we can display 2^3=8 different colors, while with 4 bitplanes the colors will be 2^4=16 and so with 5 bitplanes we will have 2^5=32 different colors. The OCS/ECS chipsets support a maximum of 5 bitplanes. The AGA chipset supports up to 8 bitplanes.
 The bitplanes are normally stored one after the other.
 So in the case of our 320x256 pixel resolution image with 16 colors, a bitplane is made up of 256 rows of 320 bits (40 bytes) each, with a total size of 10240 bytes. Having 16 colors, we will have to use 4 bitplanes. So we will first have 10240 bytes representing bitplane0, then 10240 bytes of bitplane1, 10240 bytes of bitplane2 and 10240 bytes of bitplane3. In total the image takes up 10240*4 = 40960 bytes, which must be equal to the size of the file in the raw format that we included. In this case the image was prepared in bitplane format by the conversion tool.
@@ -113,7 +117,11 @@ It is good practice to always set bit 9 of this register to 1.
 
 ## Display window size
 
-The visible portion of the screen, called the display window, is smaller than the entire monitor screen. Therefore, there are registers to set the start and end of the video window, DIWSTRT and DIWSTOP respectively.
+The visible portion of the screen, called the display window, is smaller than the entire monitor screen.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/video_window.png)
+
+Therefore, there are registers to set the start and end of the video window, DIWSTRT and DIWSTOP respectively.
 
 | register | address | value                                       |
 |----------|---------|---------------------------------------------|
