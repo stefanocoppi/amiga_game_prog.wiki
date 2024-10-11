@@ -14,3 +14,13 @@ Dobbiamo anche estrarre i dati della palette, usando il seguente comando:
 amigeconv -f palette -p pal4 -c 16 image.png image.pal
 ```
 
+Per caricare in memoria l'immagine e la palette usiamo la direttiva `incbin `dell'Assembler VASM. Tuttavia dobbiamo ricordarci che i dati grafici vanno caricati in un segmento di memoria CHIP RAM, dichiarato usando la direttiva `section`.
+
+
+```
+           section graphics,DATA_C
+
+image      incbin "image.raw"
+palette    incbin "image.pal"
+```
+
