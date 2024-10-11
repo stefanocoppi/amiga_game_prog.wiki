@@ -89,7 +89,7 @@ The Amiga video processor reads the image information from memory and drives the
 
 But how are images encoded in memory? The concept of **Bitplane** is used. A bitplane is nothing more than a matrix of bits, having the same dimensions as the screen resolution. For example, if we have a low-resolution screen of 320x256 pixels, it will be represented by a bitplane made up of 256 lines of 320 bits each, or 40 bytes. With a single bitplane we can display images with only two colors, in fact the zero bits will represent pixels colored with the first color of the palette (COLOR0 register), while the 1 bits will represent pixels colored with the second color of the palette (COLOR1).
 
-At this point the question might be: how do we represent images with more than 2 colors? The answer is using more bitplanes. In fact if we have 2 bitplanes, we have 2^2=4 combinations, corresponding to the first 4 colors of the palette.
+At this point the question might be: how do we represent images with more than 2 colors? The answer is: using more bitplanes. In fact if we have 2 bitplanes, we have 2^2=4 combinations, corresponding to the first 4 colors of the palette.
 To know the color of a pixel, we must:
 1. calculate the index N of the color in the palette
 2. Read the element N of the palette
