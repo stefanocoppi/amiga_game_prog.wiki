@@ -26,7 +26,22 @@ palette    incbin "image.pal"
 
 ## Palette
 Now we need to understand how Amiga handles colors and then load the palette.
-Gli Amiga dotati dei chipset OCS/ECS hanno una palette di un massimo di 32 colori. Per impostare i colori della palette, si usano i registri denominati COLOR0 - COLOR31, che corrispondono agli indirizzi $dff180 - $dff.
+Gli Amiga dotati dei chipset OCS/ECS hanno una palette di un massimo di 32 colori. Per impostare i colori della palette, si usano i registri denominati COLOR0 - COLOR31, che corrispondono agli indirizzi $dff180 - $dff1be. Il valore da scrivere nel registro ha il seguente formato:
+| Bit 15-12 | Bit 11-8 | Bit 7-4 | Bit 3-0 |
+|-----------|----------|---------|---------|
+| Not used  | Red      | Green   | Blue    |
+
+Quindi in tutto avremo 12 bit per definire il colore, quindi Amiga può visualizzare 2^12 = 4096 colori diversi.
+Come abbiamo visto nella lezione sul Copper, per impostare il valore dei registri dei chip custom usiamo l'istruzione MOVE del Copper, creando una copperlist.
+Iniziamo quindi a crearne una, sempre nel segmento di memoria CHIP creato in precedenza:
+
+```m68k
+           section graphics,DATA_C
+           ...........
+
+copperlist:
+               dc.w   
+```
 
 
 ## Bitplanes
