@@ -144,10 +144,10 @@ There are also two registers to set the start and end position of reading data f
 | register | address | format                                  | default PAL lowres value |
 |----------|---------|-----------------------------------------|---------------|
 | DDFSTRT  | $dff092 | bit 0-1: always 0                       | $38           |
-|          |         | bit 2-7: horizontal position in pixel/4 |               |
+|          |         | bit 2-7: horizontal position in pixel   |               |
 |          |         | bit 8-15: always 0                      |               |
 | DDFSTOP  | $dff094 | bit 0-1: always 0                       | $D0           |       
-|          |         | bit 2-7: horizontal position in pixel/4 |               |
+|          |         | bit 2-7: horizontal position in pixel   |               |
 |          |         | bit 8-15: always 0                      |               |
 
 The value of DDFSTRT is calculated with the following formula:
