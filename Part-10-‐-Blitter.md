@@ -1,6 +1,22 @@
-What is the Blitter? It is a coprocessor specialized in copying blocks of memory and drawing lines. It is located in the Agnus chip. Its name comes from the acronym of "BLock Image Transfer" or transfer of image blocks. In jargon, the operations of copying image blocks are called "blit" operations or "blittings". Much of the graphics capabilities of the Amiga are due to this coprocessor, which is able to operate in parallel with the CPU, accessing the CHIP memory via DMA.
+What is the Blitter? It is a coprocessor specialized in copying blocks of memory and drawing lines. It is located in the Agnus chip. Its name comes from the acronym of "BLock Image Transfer" or transfer of image blocks. In jargon, the operations of copying image blocks are called "blit" operations or "blittings". Much of the graphics capabilities of the Amiga are due to this coprocessor, which is able to operate in parallel with the CPU, accessing the CHIP memory via DMA. We need to learn how to use it if we want to do graphics with the Amiga.
 
-I canali DMA del Blitter, abilitazione e puntatori.
+## DMA Channels
+The Blitter accesses the CHIP RAM memory via DMA, without the need for the CPU. In this way the CPU is free to do other things during image copying operations, which generally require long times. This parallelism between the CPU and the coprocessors is the secret of the Amiga's efficiency.
+The characteristic of the DMA channels used by the Blitter is that they have a width of 16 bits, so they are able to transfer one WORD at a time. For this reason, the DMA channels can only access memory addresses that are multiples of 16 bits, i.e. even ones.
+The Blitter can use 3 DMA channels for input, called "A,B,C". For output it has only one channel, called "D".
+
+How do you enable DMA channels? There is a BLTCON0 (Blitter Control Register 0) register, which has the following format:
+
+| Register | Address | Bit position | Usage |
+|----------|---------|--------------|-------|
+| BLTCON0  | $dff040 | 12-15        | Shift value for channel A |
+|          |         | 11           | Enable channel A          |
+|          |         | 10           | Enable channel B          |
+|          |         |  9           | Enable channel C          |
+|          |         |  8           | Enable channel D          |
+|          |         | 0-7          | Minterms selection        |
+
+Puntatori alla memoria per i canali
 
 Modulo
 
