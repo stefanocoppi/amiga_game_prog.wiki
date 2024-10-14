@@ -90,7 +90,10 @@ How do we draw an object via the Blitter with an x ​​coordinate that is not 
 We will see in detail how to use the shift in a future episode on drawing Bobs.
 
 ## Masking
+The blitter has the ability to mask the first and last word of each line that passes through
+the A channel. Masking means that the Blitter performs a logical AND operation between the read word and a mask.
+The mask is specified in two registers called BLTAFWM ($dff044) and BLTALWM ($dff046), and they serve
+respectively to indicate the mask of the first and last word of each line read through the A channel.
+This functionality will be used for drawing the Bobs.
 
-
-
-Esempio di copia di un'immagine sullo schermo.
+## Example of copying an image to the screen.
