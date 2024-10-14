@@ -193,3 +193,9 @@ main:
 mainloop:
          ...
 ```
+
+The complete listing can be downloaded here.
+
+By compiling the program and running it, you will get the image below, which shows a tile with which we will build the level of our R-Type clone.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part10_output.png)
