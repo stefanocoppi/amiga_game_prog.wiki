@@ -21,9 +21,9 @@ How do you specify the memory location to read from (channels A,B,C) or write to
 | Register | Address | Usage |
 |----------|---------|-------|
 | BPLAPT   | $dff050 | Pointer for Blitter Channel A |
-| BPLBPT   | $dff054 | Pointer for Blitter Channel B |
-| BPLCPT   | $dff058 | Pointer for Blitter Channel C |
-| BPLDPT   | $dff05c | Pointer for Blitter Channel D |
+| BPLBPT   | $dff04c | Pointer for Blitter Channel B |
+| BPLCPT   | $dff048 | Pointer for Blitter Channel C |
+| BPLDPT   | $dff054 | Pointer for Blitter Channel D |
 
 
 ## Logic functions
@@ -52,6 +52,9 @@ waitblit:
 ```
 
 ## BLTSIZE and how to start Blitter
+How do you tell the Blitter how much data to process? There is a register called BLTSIZE ($dff058). The Blitter specifies the size of the area to process as a rectangle. The height is measured in number of rows, while the width is measured in number of WORDS.
+Bits 0-5 of BLTSIZE indicate the width, while bits 6-15 indicate the height.
+How do you start the Blitter? The Blitter starts as soon as the BLTSIZE register is written. For this reason it must be the last register to be set.
 
 ## Modulo
 
