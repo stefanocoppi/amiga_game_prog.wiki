@@ -167,3 +167,29 @@ draw_tile:
 
 Notice that 4 blit operations are performed, one for each bitplane, using a loop.
 After each blit operation, the source and destination addresses are incremented to point to the next plane.
+
+The `draw_tile` routine must be called after the call to `init_bplpointers`.
+We need to initialize the a1 register with the address where we want to draw the tile.
+Suppose we want to display it at the center of the screen. The x and y coordinates must be loaded into the d0,d1 registers.
+We need to calculate the y_offset and x_offset to add to the base address of the screen.
+The vertical offset is simply the y position multiplied by the size in bytes of a display row, DISPLAY_ROW_SIZE.
+The horizontal offset is the x position divided by 8. Note that instead of division, we use a right shift, since the division instruction takes more clock cycles than the shift.
+
+```m68k
+main:
+         bsr        init
+         bsr        load_palette
+         bsr        init_bplpointers
+         move.w     #(320-32)/2,d0                                ; x position
+         move.w     #(256-32)/2,d1                                ; y position
+         mulu       #DISPLAY_ROW_SIZE,d1                          ; y_offset = y * DISPLAY_ROW_SIZE
+         asr.w      #3,d0                                         ; x_offset = x/8
+         add.w      d1,d0                                         ; sum the offsets
+         ext.l      d0
+         lea        screen,a1
+         add.l      d0,a1                                         ; sum the offset to a1
+         bsr        draw_tile
+
+mainloop:
+         ...
+```
