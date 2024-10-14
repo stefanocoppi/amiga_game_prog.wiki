@@ -56,9 +56,7 @@ How do you tell the Blitter how much data to process? There is a register called
 Bits 0-5 of BLTSIZE indicate the width, while bits 6-15 indicate the height.
 How do you start the Blitter? The Blitter starts as soon as the BLTSIZE register is written. For this reason it must be the last register to be set.
 
-## Modulo
-Supponiamo di voler copiare un'immagine larga L=32 pixel sullo schermo largo H=320 pixel. Quando il Blitter ha copiato la prima riga dell'immagine sullo schermo, deve passare al trasferimento della seconda riga. Dobbiamo indicare al Blitter quanti byte deve saltare prima di scrivere la seconda riga dell'immagine. Questa quantità viene chiamata **Modulo** e si calcola con la seguente formula:
-
+## Modulus
 Suppose we want to copy a 32 pixel wide image onto a 320 pixel wide screen. When the Blitter has copied the first line of the image onto the screen, it must move on to transferring the second line. We must tell the Blitter how many bytes it must skip before writing the second line of the image. This quantity is called **Modulus** and is calculated with the following formula:
 
 ```
