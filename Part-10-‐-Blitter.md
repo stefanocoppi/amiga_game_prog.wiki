@@ -117,5 +117,8 @@ Per imparare ad usare il Blitter, copieremo un'immagine di dimensioni 32x32 pixe
 Iniziamo ad includere sia l'immagine che la sua palette in memoria:
 
 ```m68k
+         SECTION    graphics_data,DATA_C                       ; segment loaded in CHIP RAM
 
+tile     incbin     "tile.raw"
+palette  incbin     "rtype.pal"
 ```
