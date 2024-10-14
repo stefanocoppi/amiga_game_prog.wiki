@@ -47,8 +47,14 @@ Bit 14 of the DMACONR register ($dff002) is called BBUSY and is set to 1 if the 
 We can write a simple routine that waits until the Blitter is free, that is, until the BBUSY bit is zero.
 
 ```m68k
-waitblit:
-    rts
+;*******************************************************************************************
+; Wait for the blitter to finish
+;*******************************************************************************************
+wait_blitter:
+.loop:
+         btst.b     #6,DMACONR(a5)                                ; if bit 6 is 1, the blitter is busy
+         bne        .loop                                         ; and then wait until it's zero
+         rts 
 ```
 
 ## BLTSIZE and how to start Blitter
