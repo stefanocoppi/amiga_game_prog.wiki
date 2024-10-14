@@ -42,11 +42,14 @@ The logic function in the second line is used to draw sprites, as we will see la
 For now, we will use the first logic function.
 
 ## Blitter busy
-Prima di modificare qualsiasi registro del Blitter, è necessario controllare che il Blitter non stia già operando.
-Il bit 14 del registro DMACONR ($dff002) viene denominato BBUSY e viene settato ad 1 se il Blitter sta eseguendo un'operazione.
-Possiamo scrivere una semplice routine che attende finchè il Blitter non è libero, ovvero finchè il bit BBUSY non è zero.
+Before modifying any Blitter registers, you need to check that the Blitter is not already operating.
+Bit 14 of the DMACONR register ($dff002) is called BBUSY and is set to 1 if the Blitter is performing an operation.
+We can write a simple routine that waits until the Blitter is free, that is, until the BBUSY bit is zero.
 
-
+```m68k
+waitblit:
+    rts
+```
 
 ## BLTSIZE and how to start Blitter
 
