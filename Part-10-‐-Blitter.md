@@ -41,12 +41,16 @@ The table below shows the values ​​for the most used logic functions.
 The logic function in the second line is used to draw sprites, as we will see later.
 For now, we will use the first logic function.
 
+## Blitter busy
+
+## BLTSIZE and how to start Blitter
+
 ## Modulo
 
 ## Shift
 
 ## Masking
 
-## Blitter busy
+
 
 Esempio di copia di un'immagine sullo schermo.
