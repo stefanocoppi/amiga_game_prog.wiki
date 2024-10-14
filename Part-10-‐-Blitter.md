@@ -112,3 +112,10 @@ Quindi dovremo dichiararla nel seguente modo:
 
 screen   ds.b       (PLF_PLANE_SIZE*N_PLANES)                  ; visible screen
 ```
+
+Per imparare ad usare il Blitter, copieremo un'immagine di dimensioni 32x32 pixel a 16 colori dalla memoria sullo schermo.
+Iniziamo ad includere sia l'immagine che la sua palette in memoria:
+
+```m68k
+
+```
