@@ -194,6 +194,9 @@ mainloop:
          ...
 ```
 
+In the `init `routine we added a call to the `_LVOOwnBlitter `routine of `graphics.library`, which grants exclusive use of the Blitter to the application.
+In the `shutdown `routine we added a call to the `_LVODisownBlitter` routine of `graphics.library`, to release the use of Blitter to other processes.
+
 The complete listing can be downloaded here.
 
 By compiling the program and running it, you will get the image below, which shows a tile with which we will build the level of our R-Type clone.
