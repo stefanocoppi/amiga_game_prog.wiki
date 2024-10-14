@@ -122,3 +122,8 @@ Iniziamo ad includere sia l'immagine che la sua palette in memoria:
 tile     incbin     "tile.raw"
 palette  incbin     "rtype.pal"
 ```
+
+Creiamo una routine che copia questa immagine sullo schermo visibile:
+
+```m68k
+```
