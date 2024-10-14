@@ -79,6 +79,15 @@ To set the moduli for each Blitter channel, the following registers are used:
 
 
 ## Shift
+We have seen that DMA channels operate on WORD and that their pointer addresses must be aligned to WORD, i.e. integer multiples of 16.
+How do we draw an object via the Blitter with an x ​​coordinate that is not a multiple of 16? We must use the ability to shift the source data of channels A, B up to a maximum of 16 pixels.
+
+| Register | Address  | Shift value  | Channel |
+|----------|----------|--------------|---------|
+|BLTCON0   | $dff040  | bit 12-15    | A       |
+|BLTCON1   | $dff042  | bit 12-15    | B       |
+
+We will see in detail how to use the shift in a future episode on drawing Bobs.
 
 ## Masking
 
