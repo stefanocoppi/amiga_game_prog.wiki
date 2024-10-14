@@ -97,3 +97,13 @@ respectively to indicate the mask of the first and last word of each line read t
 This functionality will be used for drawing the Bobs.
 
 ## Example of copying an image to the screen.
+Per l'esempio di questo episodio, partiremo dal listato della parte 9.
+Anzichè far puntare i bitplane pointers ad un'immagine raw, li facciamo puntare ad un'area di memoria completamente azzerata.
+Così facendo lo schermo visualizzato sarà completamente vuoto e nero.
+Per creare un'area di memoria azzerata in CHIP RAM, senza occupare spazio nel file, esiste il segmento BSS_C.
+Quindi dovremo dichiararla nel seguente modo:
+
+```m68k
+waitblit:
+    rts
+```
