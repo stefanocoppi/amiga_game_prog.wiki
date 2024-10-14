@@ -97,11 +97,11 @@ respectively to indicate the mask of the first and last word of each line read t
 This functionality will be used for drawing the Bobs.
 
 ## Example of copying an image to the screen.
-Per l'esempio di questo episodio, partiremo dal listato della parte 9.
-Anzichè far puntare i bitplane pointers ad un'immagine raw, li facciamo puntare ad un'area di memoria completamente azzerata.
-Così facendo lo schermo visualizzato sarà completamente vuoto e nero.
-Per creare un'area di memoria azzerata in CHIP RAM, senza occupare spazio nel file, esiste il segmento BSS_C.
-Quindi dovremo dichiararla nel seguente modo:
+For the example of this episode, we will start from the listing in part 9.
+Instead of pointing the bitplane pointers to a raw image, we point them to a completely cleared memory area.
+This will make the displayed screen completely blank.
+To create a cleared memory area in CHIP RAM, without taking up space in the file, there is the BSS_C segment.
+So we will have to declare it as follows:
 
 ```m68k
 ;*******************************************************************************************
@@ -113,8 +113,8 @@ Quindi dovremo dichiararla nel seguente modo:
 screen   ds.b       (PLF_PLANE_SIZE*N_PLANES)                  ; visible screen
 ```
 
-Per imparare ad usare il Blitter, copieremo un'immagine di dimensioni 32x32 pixel a 16 colori dalla memoria sullo schermo.
-Iniziamo ad includere sia l'immagine che la sua palette in memoria:
+To learn how to use the Blitter, we will copy a 32x32 pixel 16-color image from memory to the screen.
+Let's start by including both the image and its palette in memory:
 
 ```m68k
          SECTION    graphics_data,DATA_C                       ; segment loaded in CHIP RAM
@@ -123,7 +123,41 @@ tile     incbin     "tile.raw"
 palette  incbin     "rtype.pal"
 ```
 
-Creiamo una routine che copia questa immagine sullo schermo visibile:
+Let's create a routine that copies this image to the visible screen:
 
 ```m68k
+;*******************************************************************************************
+; Draw a 32x32 pixel tile using blitter
+;
+; parameters:
+; a1 - address where draw the tile
+;*******************************************************************************************
+draw_tile:
+         movem.l    d0-d1/a0-a1,-(sp)                             ; copy registers into the stack
+
+         moveq      #N_PLANES-1,d1
+         lea        tile,a0                                       ; source image address
+         bsr        wait_blitter
+         move.w     #$ffff,BLTAFWM(a5)                            ; don't use mask
+         move.w     #$ffff,BLTALWM(a5)
+         move.w     #$09f0,BLTCON0(a5)                            ; enable channels A,D
+                                                                  ; logical function = $f0, D = A
+         move.w     #0,BLTCON1(a5)
+         move.w     #0,BLTAMOD(a5)
+         move.w     #(DISPLAY_WIDTH-IMAGE_WIDTH)/8,BLTDMOD(a5)    ; D channel modulus
+.loop:
+         bsr        wait_blitter
+         move.l     a0,BLTAPT(a5)                                 ; source address
+         move.l     a1,BLTDPT(a5)                                 ; destination address
+         move.w     #64*32+2,BLTSIZE(a5)                          ; blit size: 32 rows for 2 words
+         add.l      #IMAGE_PLANE_SIZE,a0                          ; advances to the next plane
+         add.l      #DISPLAY_PLANE_SIZE,a1
+         dbra       d1,.loop
+         bsr        wait_blitter
+
+         movem.l    (sp)+,d0-d1/a0-a1                             ; restore registers values from the stack
+         rts
 ```
+
+Notice that 4 blit operations are performed, one for each bitplane, using a loop.
+After each blit operation, the source and destination addresses are incremented to point to the next plane.
