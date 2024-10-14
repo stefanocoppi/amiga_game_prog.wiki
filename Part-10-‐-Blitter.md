@@ -104,6 +104,11 @@ Per creare un'area di memoria azzerata in CHIP RAM, senza occupare spazio nel fi
 Quindi dovremo dichiararla nel seguente modo:
 
 ```m68k
-waitblit:
-    rts
+;*******************************************************************************************
+; BSS DATA
+;*******************************************************************************************
+
+         SECTION    bss_data,BSS_C
+
+screen   ds.b       (PLF_PLANE_SIZE*N_PLANES)                  ; visible screen
 ```
