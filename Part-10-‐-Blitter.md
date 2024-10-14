@@ -16,16 +16,37 @@ How do you enable DMA channels? There is a BLTCON0 (Blitter Control Register 0) 
 |          |         |  8           | Enable channel D          |
 |          |         | 0-7          | Minterms selection        |
 
-Puntatori alla memoria per i canali
+How do you specify the memory location to read from (channels A,B,C) or write to (channel D)? You use the BPLxPT registers, which are pointers to each DMA channel of the Blitter.
 
-Modulo
+| Register | Address | Usage |
+|----------|---------|-------|
+| BPLAPT   | $dff050 | Pointer for Blitter Channel A |
+| BPLBPT   | $dff054 | Pointer for Blitter Channel B |
+| BPLCPT   | $dff058 | Pointer for Blitter Channel C |
+| BPLDPT   | $dff05c | Pointer for Blitter Channel D |
 
-Le funzioni logiche.
 
-Shift
+## Logic functions
+We have seen that the Blitter can use up to three DMA channels as input that read from memory and a single D channel as output. But what operations can it perform on the read data?
 
-Mascheratura
+These operations are called logic functions or minterms and are specified by bits 0-7 of the BLTCON0 register.
+The table below shows the values ​​for the most used logic functions.
 
-Blitter busy
+| value of bit 0-7 of BLTCON0 | Logic function |
+|-----------------------------|----------------|
+| $F0                         | D = A          |
+| $CA                         | D = AB + (NOT A)C |
+| $0F                         | D = NOT A      |
+
+The logic function in the second line is used to draw sprites, as we will see later.
+For now, we will use the first logic function.
+
+## Modulo
+
+## Shift
+
+## Masking
+
+## Blitter busy
 
 Esempio di copia di un'immagine sullo schermo.
