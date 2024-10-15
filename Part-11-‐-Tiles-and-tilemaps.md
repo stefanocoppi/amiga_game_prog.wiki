@@ -8,12 +8,12 @@ Come possiamo ridurre l'occupazione di memoria per questo livello?
 
 L'idea è quella di suddividere l'intero livello in blocchi di 16 x 16 pixel, chiamati tile. Ad ogni blocco assegno un indice univoco. In questo modo posso creare una mappa costituita soltanto dagli indici dei blocchi. Tale mappa sarà rappresentata da una matrice di dimensioni 268 x 12. Supponendo di usare 1 byte per rappresentare gli indici dei tile, la mappa occuperà 3216 byte. Oltre alla tilemap, dobbiamo anche memorizzare tutti i tile. Un tile 16x16 a 4 bitplane occupa 128 byte. Supponendo di usare 256 tile, serviranno 256*128 = 32768 bytes. L'occupazione totale di memoria sarà pari a 32768 bytes per il tileset più 3216 bytes per la mappa, per un totale di 35984 bytes, contro i 411648 bytes necessari per memorizzare l'intera bitmap del livello. Questo approccio funziona poichè si riusano più volte gli stessi blocchi per creare la mappa del livello. Se, per assurdo, avessimo tutti blocchi che non si ripetono, il tileset occuperebbe quanto l'immagine iniziale del livello.
 
-## Editor di tilemap
-Come posso creare una tilemap?
+## Creazione della tilemap
+Come posso creare una tilemap? Possiamo usare Pro Motion NG. Vediamo come fare, passo dopo passo.
 
-Esistono dei tool che aiutano.
-Tiled
-Pro Motion NG
+Come prima cosa carichiamo l'immagine dell'intero livello di RType.
+
+Dal menu 
 
 
 Caricamento tileset.
