@@ -18,11 +18,13 @@ The tutorial contents will be the following:
 - [Part 11 - Tiles and tilemaps](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-11-%E2%80%90-Tiles-and-tilemaps)
 - Scrolling Background
 - Bobs
+- Joystick input
 - Player Ship
 - Enemies
+- Bullets
+- Collisions
 - Information panel
 - Powerups
-- Bullets
 - Satellite
 - Game States
 - Title screen
