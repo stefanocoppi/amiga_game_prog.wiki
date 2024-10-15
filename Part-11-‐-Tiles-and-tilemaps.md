@@ -45,9 +45,9 @@ By pressing the "Export" button we will obtain the files, which will be the foll
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation06.png)
 
 ## Import tilesets and tilemaps into our program
-Convertiamo l'immagine PNG del tileset nel formato raw ed estraiamo la palette usando il tool amigeconv.
+Let's convert the PNG image of the tileset to raw format and extract the palette using the amigeconv tool.
 
-Includiamo in un segmento di memoria CHIP i due file:
+Let's include the two files in a CHIP memory segment:
 
 ```m68k
          SECTION    graphics_data,DATA_C                         ; segment loaded in CHIP RAM
@@ -57,25 +57,24 @@ palette  incbin     "gfx/rtype_tileset.pal"
 ```
 
 ## Drawing a tile
-Per disegnare un tile abbiamo bisogno delle seguenti informazioni in input:
-* indice del tile (nella tilemap)
-* coordinate x,y del punto dello schermo in cui disegnarlo (x deve essere multiplo di 16)
+To draw a tile we need the following information as input:
+* tile index (in the tilemap)
+* x,y coordinates of the point on the screen where to draw it (x must be a multiple of 16)
 
-La routine è un'evoluzione di quella creata nella parte 10.
-Innanzitutto calcoliamo l'indirizzo di memoria dove copiare il tile. All'indirizzo base dello schermo, screen, dobbiamo sommare gli offset x ed y. L'offset_y si ottiene moltiplicando la y per le dimensioni in byte dello schermo (DISPLAY_ROW_SIZE). L'offset_x si ottiene dividendo la x per 8 (per questioni di efficienza usiamo uno shift a destra di 3).
+The routine is an evolution of the one created in part 10.
+First we calculate the memory address where to copy the tile. At the base address of the screen we must add the x and y offsets. The offset_y is obtained by multiplying the y by the size in bytes of the screen (DISPLAY_ROW_SIZE). The offset_x is obtained by dividing the x by 8 (for efficiency reasons we use a right shift of 3).
 
-Dobbiamo calcolare la riga e colonna del tile nel tileset. Dividendo l'indice del tile per il numero di colonne nel tileset(TILESET_COLS), otteniamo nel quoziente la riga mentre il resto rappresenta la colonna del tile.
+We need to calculate the row and column of the tile in the tileset. By dividing the tile index by the number of columns in the tileset (TILESET_COLS), we get the row in the quotient and the remainder is the column of the tile.
 
-Per ottenere le coordinate x,y del tile nel tileset, basta moltiplicare per 16 riga e colonna.
+To get the x,y coordinates of the tile in the tileset, just multiply the row and column by 16.
 
-Dobbiamo quindi calcolare l'indirizzo sorgente del tile da copiare sullo schermo. All'indirizzo base del tileset dobbiamo sommare gli offset x e y.
+We then need to calculate the source address of the tile to be copied to the screen. To the base address of the tileset we need to add the x and y offsets.
 ```
 offset_x = x / 8
 offset_y = y * TILESET_ROW_SIZE 
 ```
 
-A questo punto impostiamo i registri del Blitter ed eseguiamo un loop per copiare tutti i 4 planes dell'immagine.
-
+At this point we set the Blitter registers and perform a loop to copy all 4 planes of the image.
 
 ```m68k
 ;*********************************************************************************************************************************
@@ -141,7 +140,7 @@ draw_tile:
          rts
 ```
 
-Nel main possiamo richiamare questa routine, subito dopo `init_bplpointers`. Disegniamo affiancati i tile di indice 7,8.
+In the main we can call this routine, right after `init_bplpointers`. We draw the tiles of index 7,8 side by side.
 
 ```m68k
 main:
@@ -157,7 +156,7 @@ main:
          bsr        draw_tile
 ```
 
-A schermo avremo il seguente output:
+On the screen we will have the following output:
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part11_output1.png)
 
