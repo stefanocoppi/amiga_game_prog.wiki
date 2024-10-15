@@ -163,4 +163,42 @@ On the screen we will have the following output:
 
 ## Drawing a column of tiles
 
+Now we need to write a routine that draws a column of tiles, starting from the top.
+
+The input parameters are as follows:
+1. column of the map to draw
+2. x position of the screen where to draw the tiles (must be a multiple of 16)
+
+The routine calls draw_tile in a loop. At each iteration the y position is incremented and the next line of the tilemap is read.
+
+```m68k
+;*******************************************************************************************************************************************************
+; Draw a column of 12 tiles.
+;
+; parameters:
+; d0.w - map column
+; d2.w - x position (multiple of 16)
+;*******************************************************************************************************************************************************
+draw_tile_column: 
+         movem.l    d0-a6,-(sp)
+        
+         ; calculates the tilemap address from which to read the tile index
+         lea        tilemap,a0
+         lsl.w      #1,d0                                        ; offset_x = map_column * 2
+         ext.l      d0
+         add.l      d0,a0
+         
+         moveq      #12-1,d7
+         move.w     #0,d3                                        ; y position
+.loop:
+         move.w     (a0),d0                                      ; tile index
+         bsr        draw_tile
+         add.w      #TILE_HEIGHT,d3                              ; increment y position
+         add.l      #TILEMAP_ROW_SIZE,a0                         ; move to the next row of the tilemap
+         dbra       d7,.loop
+
+         movem.l    (sp)+,d0-a6
+         rts
+```
+
 ## Let's fill the screen with tiles
