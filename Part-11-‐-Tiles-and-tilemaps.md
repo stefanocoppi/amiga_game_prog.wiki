@@ -49,6 +49,25 @@ palette  incbin     "gfx/rtype_tileset.pal"
 ```
 
 ## Drawing a tile
+Per disegnare un tile abbiamo bisogno delle seguenti informazioni in input:
+* indice del tile (nella tilemap)
+* coordinate x,y del punto dello schermo in cui disegnarlo (x deve essere multiplo di 16)
+
+La routine è un'evoluzione di quella creata nella parte 10.
+Innanzitutto calcoliamo l'indirizzo di memoria dove copiare il tile. All'indirizzo base dello schermo, screen, dobbiamo sommare gli offset x ed y. L'offset_y si ottiene moltiplicando la y per le dimensioni in byte dello schermo (DISPLAY_ROW_SIZE). L'offset_x si ottiene dividendo la x per 8 (per questioni di efficienza usiamo uno shift a destra di 3).
+
+Dobbiamo calcolare la riga e colonna del tile nel tileset. Dividendo l'indice del tile per il numero di colonne nel tileset(TILESET_COLS), otteniamo nel quoziente la riga mentre il resto rappresenta la colonna del tile.
+
+Per ottenere le coordinate x,y del tile nel tileset, basta moltiplicare per 16 riga e colonna.
+
+Dobbiamo quindi calcolare l'indirizzo sorgente del tile da copiare sullo schermo. All'indirizzo base del tileset dobbiamo sommare gli offset x e y.
+```
+offset_x = x / 8
+offset_y = y * TILESET_ROW_SIZE 
+```
+
+A questo punto impostiamo i registri del Blitter ed eseguiamo un loop per copiare tutti i 4 planes dell'immagine.
+
 
 ```m68k
 ;*********************************************************************************************************************************
