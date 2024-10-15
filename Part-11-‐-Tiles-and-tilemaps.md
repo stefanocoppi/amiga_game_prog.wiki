@@ -201,4 +201,21 @@ draw_tile_column:
          rts
 ```
 
+To test this routine, add the following code in `main`, after `init_bplpointers`:
+
+```m68k
+main:
+         bsr        init
+         bsr        load_palette
+         bsr        init_bplpointers
+        
+         move.w     #107,d0                                      ; map column to draw
+         move.w     #16,d2                                       ; x position (multiplo di 16)
+         bsr        draw_tile_column
+```
+
+The result is shown in the following figure:
+
+
+
 ## Let's fill the screen with tiles
