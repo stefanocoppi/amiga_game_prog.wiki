@@ -216,6 +216,47 @@ main:
 
 The result is shown in the following figure:
 
-
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part11_output2.png)
 
 ## Let's fill the screen with tiles
+
+Now let's try reusing the `draw_tile_column` routine to fill the entire screen.
+We write a routine called `fill_screen_with_tiles` that takes as input the column of the map from which to start drawing the tiles.
+The routine calls in a loop the `draw_tile_column`. After each iteration the column of the map to draw and the x position are incremented.
+
+```m68k
+;*******************************************************************************************************************************************************
+; Fills the screen with tiles.
+;
+; parameters:
+; d0.w - map column from which to start drawing tiles
+;*******************************************************************************************************************************************************
+fill_screen_with_tiles:
+         movem.l    d0-a6,-(sp)
+
+         moveq      #20-1,d7
+         move.w     #0,d2                                        ; position x
+.loop    bsr        draw_tile_column
+         add.w      #1,d0                                        ; increment map column
+         add.w      #16,d2                                       ; increase position x
+         dbra       d7,.loop
+
+         movem.l    (sp)+,d0-a6
+         rts
+```
+
+To test this routine, add the following statements to main:
+
+```m68k
+main:
+         bsr        init
+         bsr        load_palette
+         bsr        init_bplpointers
+       
+         move.w     #196,d0                                      ; map column to start drawing from
+         bsr        fill_screen_with_tiles
+```
+
+The result of running this routine is a screen that reproduces a piece of the R-Type level 1 map, shown in the following figure. As you can see, we are starting to visualize something interesting and that looks more and more like a video game!
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part11_output3.png)
