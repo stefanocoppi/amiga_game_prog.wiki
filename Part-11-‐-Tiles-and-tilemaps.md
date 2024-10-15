@@ -1,46 +1,45 @@
-L'immagine sottostante rappresenta la mappa del primo livello di R-Type.
+The image below represents the map of the first level of R-Type.
 
 ![](https://user-images.githubusercontent.com/4105671/154448630-652a392b-a325-4c42-9251-64dbc5a2f8e6.png)
 
-L'intero livello ha dimensioni pari 4288x192 pixel a 16 colori. Se lo carichiamo interamente in memoria, occupa 411.648 bytes ovvero quasi l'intera memoria di un Amiga 500.
+The whole level is 4288x192 pixels in 16 colors. If we load it entirely into memory, it takes up 411648 bytes, or almost the entire memory of an Amiga 500.
 
-Come possiamo ridurre l'occupazione di memoria per questo livello?
+How can we reduce the memory footprint for this layer?
 
-L'idea è quella di suddividere l'intero livello in blocchi di 16 x 16 pixel, chiamati tile. Ad ogni blocco assegno un indice univoco. In questo modo posso creare una mappa costituita soltanto dagli indici dei blocchi. Tale mappa sarà rappresentata da una matrice di dimensioni 268 x 12. Supponendo di usare 1 byte per rappresentare gli indici dei tile, la mappa occuperà 3216 byte. Oltre alla tilemap, dobbiamo anche memorizzare tutti i tile. Un tile 16x16 a 4 bitplane occupa 128 byte. Supponendo di usare 256 tile, serviranno 256*128 = 32768 bytes. L'occupazione totale di memoria sarà pari a 32768 bytes per il tileset più 3216 bytes per la mappa, per un totale di 35984 bytes, contro i 411648 bytes necessari per memorizzare l'intera bitmap del livello. Questo approccio funziona poichè si riusano più volte gli stessi blocchi per creare la mappa del livello. Se, per assurdo, avessimo tutti blocchi che non si ripetono, il tileset occuperebbe quanto l'immagine iniziale del livello.
+The idea is to divide the entire level into 16 x 16 pixel blocks, called **tiles**. We assign a unique index to each block. This way we can create a map consisting only of block indices. This map will be represented by a 268 x 12 matrix. Assuming we use 1 byte to represent the tile indices, the map will take up 3216 bytes. In addition to the tilemap, we also need to store all the tiles. A 16x16 4-bitplane tile takes up 128 bytes. Assuming we use 256 tiles, we will need 256*128 = 32768 bytes. The total memory footprint will be 32768 bytes for the tileset plus 3216 bytes for the map, for a total of 35984 bytes, versus 411648 bytes needed to store the entire bitmap of the level. This approach works because you reuse the same blocks multiple times to create the level map. If, by some absurd chance, we had all blocks that did not repeat, the tileset would take up as much space as the initial image of the level.
 
-## Creazione della tilemap
-Come posso creare una tilemap? Possiamo usare Pro Motion NG. Vediamo come fare, passo dopo passo.
+## Tilemap creation
+How can I create a tilemap? We can use Pro Motion NG. Let's see how to do it, step by step.
 
-Come prima cosa carichiamo l'immagine dell'intero livello di RType.
+First, let's load the [image](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/level1.png) of the entire RType layer.
 
-Dal menu "Tile Mapping", selezionare la voce "Turn Project into Tile Maps...", come mostrato dalla figura sottostante.
+From the "Tile Mapping" menu, select the "Turn Project into Tile Maps..." item, as shown in the figure below.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation01.png)
 
-Nella finestra che compare, "Tile Mapping Settings", si possono impostare le dimensioni di un tile. Lasciamo le dimensioni di default, 16 x 16 pixel. Invece impostiamo il colore del tile 0 con il colore 0 della palette.
+In the window that appears, "Tile Mapping Settings", you can set the dimensions of a tile. We leave the default dimensions, 16 x 16 pixels. Instead, we set the tile color 0 with the color 0 of the palette.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation02.png)
 
-Il risultato della creazione è raffigurato nell'immagine di seguito. Nella parte alta viene mostrato il tileset, ovvero l'insieme dei tile. Mentre nella parte centrale viene mostrata la tilemap.
+The result of the creation is shown in the image below. The tileset is shown in the upper part. While the tilemap is shown in the central part.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation03.png)
 
-Dal menu "Tile Mapping", selezioniamo la voce "Optimize" per ottimizzare la creazione della mappa, eliminando tile duplicati etc...
+From the "Tile Mapping" menu, select the "Optimize" item to optimize the map creation, eliminating duplicate tiles etc...
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation04.png)
 
-Dal menu "Tile Mapping", selezioniamo la voce "Export All" per esportare tileset e tilemap. Comparirà la finestra mostrata di sotto. In questa finestra possiamo impostare il numero di colonne del tileset. In questo caso lasciamo il valore di default, 20. Modifichiamo invece il "Tile Map File Type" impostandolo a "TXM- Text Tile Map", ovvero un formato testuale separato da virgole. Possiamo selezionare la directory in cui salvare i file ed il nome.
-Premendo il pulsante "Export" otterremo i file, che saranno i seguenti:
-* immagine PNG contenente il tileset
-* file csv contenente la tilemap
+From the "Tile Mapping" menu, select the "Export All" item to export tilesets and tilemaps. The window shown below will appear. In this window we can set the number of columns of the tileset. In this case we leave the default value, 20. Instead, we change the "Tile Map File Type" setting it to "TXM- Text Tile Map", or a text format separated by commas. We can select the directory in which to save the files and the name.
+By pressing the "Export" button we will obtain the files, which will be the following:
+* PNG image containing the tileset
+* csv file containing the tilemap
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation06.png)
 
+## Import tilesets and tilemaps into our program
 
-Caricamento tileset.
+## Drawing a tile
 
-Disegno di un tile.
+## Drawing a column of tiles
 
-Disegno di una colonna di tile.
-
-Inizializzazione schermo.
+## Let's fill the screen with tiles
