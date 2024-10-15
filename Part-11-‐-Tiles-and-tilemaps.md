@@ -151,6 +151,7 @@ main:
 
 A schermo avremo il seguente output:
 
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part11_output1.png)
 
 
 ## Drawing a column of tiles
