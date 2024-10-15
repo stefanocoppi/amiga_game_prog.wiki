@@ -18,9 +18,10 @@ However, at this point it is possible to start the process seen again from the b
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/background.drawio.png)
 
-## Dual Playfield Mode
-## Tilemap
-## Draw a tile
-## Draw a tile column
-## Background initialization
-## Scrolling
+
+Scorrimento basato sul Blitter
+Attendere una linea del raster
+Vertical Blank
+Copia colonne dalla mappa
+Nascondere i primi 16 pixel per eliminare il disturbo
+Double buffering
