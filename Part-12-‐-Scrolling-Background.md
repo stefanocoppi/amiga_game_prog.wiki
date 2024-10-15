@@ -20,8 +20,11 @@ However, at this point it is possible to start the process seen again from the b
 
 
 * Scorrimento basato sul Blitter
-* Attendere una linea del raster
-* Vertical Blank
+* Uso di una mappa grande quanto l'intero livello
+* Scroll infinito
+* Scroll basato su due schermi affiancati
 * Copia colonne dalla mappa
 * Nascondere i primi 16 pixel per eliminare il disturbo
 * Double buffering
+* Attendere una linea del raster
+* Vertical Blank
