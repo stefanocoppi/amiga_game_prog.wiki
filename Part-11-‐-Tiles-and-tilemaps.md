@@ -133,6 +133,26 @@ draw_tile:
          rts
 ```
 
+Nel main possiamo richiamare questa routine, subito dopo `init_bplpointers`. Disegniamo affiancati i tile di indice 7,8.
+
+```m68k
+main:
+         bsr        init
+         bsr        load_palette
+         bsr        init_bplpointers
+         move.w     #0,d2                                        ; x position
+         move.w     #256-16,d3                                   ; y position
+         move.w     #7,d0                                        ; tile index
+         bsr        draw_tile
+         add.w      #16,d2
+         move.w     #8,d0
+         bsr        draw_tile
+```
+
+A schermo avremo il seguente output:
+
+
+
 ## Drawing a column of tiles
 
 ## Let's fill the screen with tiles
