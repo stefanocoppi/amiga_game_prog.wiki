@@ -56,6 +56,25 @@ tileset  incbin     "gfx/rtype_tileset.raw"                      ; 320x304, 16 c
 palette  incbin     "gfx/rtype_tileset.pal"
 ```
 
+To create the tilemap file, we rename the `*.txm` file to `rtype_tilemap.i`. Then we open this file with Visual Studio Code.
+We add the `dc.w` directive at the beginning of each line, so that we can then include this file in the Assembly source.
+
+```m68k
+  dc.w 1,2,....
+  dc.w 1,3,4,....
+  ....
+```
+We save the file and include it in our source, at the end of the section reserved for variables:
+
+```m68k
+;*******************************************************************************************************************************************************
+; Variables
+;*******************************************************************************************************************************************************
+...
+
+tilemap  include    "gfx/rtype_tilemap.i"
+```
+
 ## Drawing a tile
 To draw a tile we need the following information as input:
 * tile index (in the tilemap)
