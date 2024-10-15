@@ -119,7 +119,7 @@ draw_tile:
          ext.l      d0                                           ; extend d0 to a longword because the destination operand if divu must be long
          divu       #TILESET_COLS,d0                              
          swap       d0
-         move.w     d0,d1                                        ; the rest indicates the tile column
+         move.w     d0,d1                                        ; the remainder indicates the tile column
          swap       d0                                           ; the quotient indicates the tile row
          
          ; calculates the x,y coordinates of the tile in the tileset
