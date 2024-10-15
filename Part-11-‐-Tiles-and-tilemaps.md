@@ -13,7 +13,28 @@ Come posso creare una tilemap? Possiamo usare Pro Motion NG. Vediamo come fare, 
 
 Come prima cosa carichiamo l'immagine dell'intero livello di RType.
 
-Dal menu 
+Dal menu "Tile Mapping", selezionare la voce "Turn Project into Tile Maps...", come mostrato dalla figura sottostante.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation01.png)
+
+Nella finestra che compare, "Tile Mapping Settings", si possono impostare le dimensioni di un tile. Lasciamo le dimensioni di default, 16 x 16 pixel. Invece impostiamo il colore del tile 0 con il colore 0 della palette.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation02.png)
+
+Il risultato della creazione è raffigurato nell'immagine di seguito. Nella parte alta viene mostrato il tileset, ovvero l'insieme dei tile. Mentre nella parte centrale viene mostrata la tilemap.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation03.png)
+
+Dal menu "Tile Mapping", selezioniamo la voce "Optimize" per ottimizzare la creazione della mappa, eliminando tile duplicati etc...
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation04.png)
+
+Dal menu "Tile Mapping", selezioniamo la voce "Export All" per esportare tileset e tilemap. Comparirà la finestra mostrata di sotto. In questa finestra possiamo impostare il numero di colonne del tileset. In questo caso lasciamo il valore di default, 20. Modifichiamo invece il "Tile Map File Type" impostandolo a "TXM- Text Tile Map", ovvero un formato testuale separato da virgole. Possiamo selezionare la directory in cui salvare i file ed il nome.
+Premendo il pulsante "Export" otterremo i file, che saranno i seguenti:
+* immagine PNG contenente il tileset
+* file csv contenente la tilemap
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation06.png)
 
 
 Caricamento tileset.
