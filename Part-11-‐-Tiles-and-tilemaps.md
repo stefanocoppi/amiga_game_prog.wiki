@@ -37,6 +37,13 @@ By pressing the "Export" button we will obtain the files, which will be the foll
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap_creation06.png)
 
 ## Import tilesets and tilemaps into our program
+Convertiamo l'immagine PNG del tileset nel formato raw ed estraiamo la palette usando il tool amigeconv.
+Includiamo in un segmento di memoria CHIP i due file:
+
+         SECTION    graphics_data,DATA_C                         ; segment loaded in CHIP RAM
+
+tileset  incbin     "gfx/rtype_tileset.raw"                      ; 320x304, 16 colors
+palette  incbin     "gfx/rtype_tileset.pal"
 
 ## Drawing a tile
 
