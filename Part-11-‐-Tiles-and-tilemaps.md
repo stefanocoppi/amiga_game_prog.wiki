@@ -6,7 +6,15 @@ The whole level is 4288x192 pixels in 16 colors. If we load it entirely into mem
 
 How can we reduce the memory footprint for this layer?
 
-The idea is to divide the entire level into 16 x 16 pixel blocks, called **tiles**. We assign a unique index to each block. This way we can create a map consisting only of block indices. This map will be represented by a 268 x 12 matrix. Assuming we use 1 byte to represent the tile indices, the map will take up 3216 bytes. In addition to the tilemap, we also need to store all the tiles. A 16x16 4-bitplane tile takes up 128 bytes. Assuming we use 256 tiles, we will need 256*128 = 32768 bytes. The total memory footprint will be 32768 bytes for the tileset plus 3216 bytes for the map, for a total of 35984 bytes, versus 411648 bytes needed to store the entire bitmap of the level. This approach works because you reuse the same blocks multiple times to create the level map. If, by some absurd chance, we had all blocks that did not repeat, the tileset would take up as much space as the initial image of the level.
+The idea is to divide the entire level into 16 x 16 pixel blocks, called **tiles**. We assign a unique index to each block. This way we can create a map consisting only of block indices. The image below shows such a map.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tilemap.png)
+
+This map will be represented by a 268 x 12 matrix. Assuming we use 1 byte to represent the tile indices, the map will take up 3216 bytes. In addition to the tilemap, we also need to store all the tiles. The image below shows the tileset.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/tileset.png)
+
+A 16x16 4-bitplane tile takes up 128 bytes. Assuming we use 256 tiles, we will need 256*128 = 32768 bytes. The total memory footprint will be 32768 bytes for the tileset plus 3216 bytes for the map, for a total of 35984 bytes, versus 411648 bytes needed to store the entire bitmap of the level. This approach works because you reuse the same blocks multiple times to create the level map. If, by some absurd chance, we had all blocks that did not repeat, the tileset would take up as much space as the initial image of the level.
 
 ## Tilemap creation
 How can I create a tilemap? We can use Pro Motion NG. Let's see how to do it, step by step.
