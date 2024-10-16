@@ -55,6 +55,117 @@ map_ptr       dc.w       0
 bgnd_surface  ds.b       (BGND_PLANE_SIZE*N_PLANES)                               ; invisible surface used for scrolling background
 ```
 
+La superficie del background va inizializzata con la prima porzione della tilemap. Per fare ciò creiamo la routine init_background che riusa la routine draw_tile_column vista nella parte 11, con qualche leggera modifica per adattarla a disegnare sulla superficie del background. Disegniamo prima la parte che sarà visibile nella camera, composta da 20 colonne larghe 16 pixel ciascuna, per un totale quindi di 320 pixel. Poi disegniamo la colonna a destra della camera, che contiene la parte di mappa che diventerà visibile durante lo scroll e ripetiamo la stessa colonna alla sinistra della camera, invisibile, ma che servirà per ottenere lo stesso contenuto nelle due parti della superficie del background, come visto nello scenario D ed E della figura precedente.
+
+Di seguito il codice:
+
+```m68k
+;*******************************************************************************************************************************************************
+; Initializes the background, copying the initial part of the level map.
+;
+; parameters:
+; d0.w - map column from which to start drawing tiles
+;*******************************************************************************************************************************************************
+init_background:
+              movem.l    d0-a6,-(sp)
+
+; initializes the part that will be visible in the display window
+              lea        bgnd_surface,a1
+              moveq      #20-1,d7
+              move.w     #16,d2                                                   ; position x
+.loop         bsr        draw_tile_column
+              add.w      #1,d0                                                    ; increment map column
+              add.w      #1,map_ptr
+              add.w      #16,d2                                                   ; increase position x
+              dbra       d7,.loop
+
+; draws the column to the left of the display window
+              add.w      #1,d0                                                    ; map column
+              add.w      #1,map_ptr
+              move.w     #0,d2                                                    ; x position
+              lea        bgnd_surface,a1
+              bsr        draw_tile_column
+
+; draws the column to the right of the display window
+              move.w     #DISPLAY_WIDTH+16,d2                                     ; x position
+              lea        bgnd_surface,a1
+              bsr        draw_tile_column
+
+              movem.l    (sp)+,d0-a6
+              rts
+```
+
+La routine init_background utilizza la routine draw_tile_column per disegnare una colonna di tiles. Quest'ultima utilizza la routine draw_tile per disegnare un tile. Rispetto alla versione vista nella parte 11, adesso draw_tile deve disegnare non direttamente sullo schermo visibile, ma in una superficie in memoria, denominata bgnd_surface e avente larghezza superiore a quella dello schermo visibile. E' necessario fare delle modifiche per adattarla a disegnare su questa superficie:
+* nel calcolo dell'indirizzo sorgente, dobbiamo usare BGND_ROW_SIZE, ovvero la dimensione in bytes di una riga del background per calcolare l'offset y.
+* il modulo del canale D diventa il seguente: (BGND_WIDTH-TILE_WIDTH)/8
+* per avanzare al piano successivo, dobbiamo sommare BGND_PLANE_SIZE ad a1
+
+Il codice aggiornato è il seguente:
+
+```m68k
+;*******************************************************************************************************************************************************
+; Draws a 16x16 pixel tile using Blitter.
+;
+; parameters:
+; d0.w - tile index
+; d2.w - x position of the screen where the tile will be drawn
+; d3.w - y position of the screen where the tile will be drawn
+; a1   - address of draw surface 
+;*******************************************************************************************************************************************************
+draw_tile:
+              movem.l    d0-a6,-(sp)                                              ; copy registers into the stack
+
+; calculates the destination address where to draw the tile
+              mulu       #BGND_ROW_SIZE,d3                                        ; y_offset = y * BGND_ROW_SIZE
+              lsr.w      #3,d2                                                    ; x_offset = x / 8
+              ext.l      d2
+              add.l      d3,a1                                                    ; sums offsets to a1
+              add.l      d2,a1
+
+; calculates row and column of tile in tileset starting from index
+              ext.l      d0                                                       ; extend d0 to a longword because the destination operand if divu must be long
+              divu       #TILESET_COLS,d0                              
+              swap       d0
+              move.w     d0,d1                                                    ; the rest indicates the tile column
+              swap       d0                                                       ; the quotient indicates the tile row
+
+; calculates the x,y coordinates of the tile in the tileset
+              lsl.w      #4,d0                                                    ; y = row * 16
+              lsl.w      #4,d1                                                    ; x = column * 16
+         
+; calculates the offset to add to a0 to get the address of the source image
+              mulu       #TILESET_ROW_SIZE,d0                                     ; offset_y = y * TILESET_ROW_SIZE
+              lsr.w      #3,d1                                                    ; offset_x = x / 8
+              ext.l      d1
+
+              lea        tileset,a0                                               ; source image address
+              add.l      d0,a0                                                    ; add y_offset
+              add.l      d1,a0                                                    ; add x_offset
+
+              moveq      #N_PLANES-1,d7
+         
+              bsr        wait_blitter
+              move.w     #$ffff,BLTAFWM(a5)                                       ; don't use mask
+              move.w     #$ffff,BLTALWM(a5)
+              move.w     #$09f0,BLTCON0(a5)                                       ; enable channels A,D
+                                                                                     ; logical function = $f0, D = A
+              move.w     #0,BLTCON1(a5)
+              move.w     #(TILESET_WIDTH-TILE_WIDTH)/8,BLTAMOD(a5)                ; A channel modulus
+              move.w     #(BGND_WIDTH-TILE_WIDTH)/8,BLTDMOD(a5)                   ; D channel modulus
+.loop:
+              bsr        wait_blitter
+              move.l     a0,BLTAPT(a5)                                            ; source address
+              move.l     a1,BLTDPT(a5)                                            ; destination address
+              move.w     #64*16+1,BLTSIZE(a5)                                     ; blit size: 16 rows for 1 word
+              add.l      #TILESET_PLANE_SIZE,a0                                   ; advances to the next plane
+              add.l      #BGND_PLANE_SIZE,a1
+              dbra       d7,.loop
+              bsr        wait_blitter
+
+              movem.l    (sp)+,d0-a6                                              ; restore registers values from the stack
+              rts
+```
+
 ## Disegno dello sfondo mediante Blitter
 
 ## Vertical Blank
