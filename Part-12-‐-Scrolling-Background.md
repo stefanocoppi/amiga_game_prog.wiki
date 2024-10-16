@@ -55,8 +55,6 @@ map_ptr       dc.w       0
 bgnd_surface  ds.b       (BGND_PLANE_SIZE*N_PLANES)                               ; invisible surface used for scrolling background
 ```
 
-La superficie del background va inizializzata con la prima porzione della tilemap. Per fare ciò creiamo la routine init_background che riusa la routine draw_tile_column vista nella parte 11, con qualche leggera modifica per adattarla a disegnare sulla superficie del background. Disegniamo prima la parte che sarà visibile nella camera, composta da 20 colonne larghe 16 pixel ciascuna, per un totale quindi di 320 pixel. Poi disegniamo la colonna a destra della camera, che contiene la parte di mappa che diventerà visibile durante lo scroll e ripetiamo la stessa colonna alla sinistra della camera, invisibile, ma che servirà per ottenere lo stesso contenuto nelle due parti della superficie del background, come visto nello scenario D ed E della figura precedente.
-
 The background surface must be initialized with the first portion of the tilemap. To do this, we create the `init_background` routine that reuses the `draw_tile_column` routine seen in part 11, with some slight modifications to adapt it to draw on the background surface.
 
 We first draw the part that will be visible in the camera, composed of 20 columns 16 pixels wide each, for a total of 320 pixels.
@@ -101,12 +99,12 @@ init_background:
               rts
 ```
 
-La routine init_background utilizza la routine draw_tile_column per disegnare una colonna di tiles. Quest'ultima utilizza la routine draw_tile per disegnare un tile. Rispetto alla versione vista nella parte 11, adesso draw_tile deve disegnare non direttamente sullo schermo visibile, ma in una superficie in memoria, denominata bgnd_surface e avente larghezza superiore a quella dello schermo visibile. E' necessario fare delle modifiche per adattarla a disegnare su questa superficie:
-* nel calcolo dell'indirizzo sorgente, dobbiamo usare BGND_ROW_SIZE, ovvero la dimensione in bytes di una riga del background per calcolare l'offset y.
-* il modulo del canale D diventa il seguente: (BGND_WIDTH-TILE_WIDTH)/8
-* per avanzare al piano successivo, dobbiamo sommare BGND_PLANE_SIZE ad a1
+The `init_background` routine uses the `draw_tile_column` routine to draw a column of tiles. The latter uses the `draw_tile` routine to draw a tile. Compared to the version seen in part 11, now `draw_tile` must draw not directly on the visible screen, but on a surface in memory, called `bgnd_surface` and having a width greater than that of the visible screen. It is necessary to make some changes to adapt it to draw on this surface:
+* in the calculation of the source address, we must use `BGND_ROW_SIZE`, or the size in bytes of a background row to calculate the y offset.
+* the module of the D channel becomes the following: `(BGND_WIDTH-TILE_WIDTH)/8`
+* to advance to the next plane, we must add `BGND_PLANE_SIZE` to `a1`
 
-Il codice aggiornato è il seguente:
+The updated code is the following:
 
 ```m68k
 ;*******************************************************************************************************************************************************
