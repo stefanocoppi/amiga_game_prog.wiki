@@ -285,6 +285,15 @@ wait_vblank:
 La wait_vblank va richiamata nel main loop, in modo che ogni iterazione del loop avvenga ogni 1/50 di secondo.
 
 ## Scorrimento dello sfondo
+
+Per fare scorrere verso destra la telecamera, creiamo la routine scroll_background. Questa per prima cosa disegna lo sfondo inquadrato dalla telecamera, usando la routine draw_background vista prima.
+
+Ogni 16 pixel disegna due colonne di nuovi tile, ai lati non visibili della telecamera. Si incrementa di 16 la posizione della telecamera e si incrementa il puntatore alla tilemap. Se si è giunti al termine della tilemap, ritorna subito.
+
+Se la telecamera ha raggiunto l' estremità del background, si riposiziona all'inizio. Altrimenti si incrementa la posizione x della camera.
+
+La costante SCROLL_SPEED definisce la velocità di movimento della telecamera in pixel / 50esimo di secondo.
+
 ```m68k
 
 ;*******************************************************************************************************************************************************
@@ -337,6 +346,16 @@ copperlist:
               dc.w       DIWSTRT,$2c91                                            ; display window start at ($91,$2c)
 ```
 ## Double buffering
+
+Se apportiamo modifiche allo schermo mentre il pennello elettronico lo sta disegnando, si vedono dei disturbi all' immagine.
+Per evitarli e' stata inventata la tecnica del double buffering. 
+
+Creiamo 2 buffer video, nel segmento dei dati azzerati, in CHIP RAM.
+Definiamo due puntatori ai buffer video, chiamati view_buffer e draw_buffer.
+Per tutte le operazioni di disegno usiamo il draw_buffer, che non è visibile. Il view_buffer invece e' visibile, infatti i bitplane pointers punteranno ad esso.
+Ad ogni vblank richiameremo la routine swap_buffers, che scambierà i due puntatori draw_buffer e view_buffer, provocando la visualizzazione del draw_buffer. I bitplanes pointers vengono fatti puntare a view_buffer.
+
+
 ```m68k
 
 ;*******************************************************************************************************************************************************
