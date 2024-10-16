@@ -238,9 +238,132 @@ draw_background:
 ```
 
 ## Vertical Blank
+```m68k
+;*******************************************************************************************************************************************************
+; Waits for the electronic beam to reach a given line.
+;
+; parameters:
+; d2.l - line
+;*******************************************************************************************************************************************************
+wait_vline:
+              movem.l    d0-a6,-(sp)                                              ; copy registers into the stack
 
+              lsl.l      #8,d2
+              move.l     #$1ff00,d1
+wait:
+              move.l     VPOSR(a5),d0
+              and.l      d1,d0
+              cmp.l      d2,d0
+              bne.s      wait
+
+              movem.l    (sp)+,d0-a6                                              ; restore registers values from the stack
+              rts
+
+
+;*******************************************************************************************************************************************************
+; Waits for the vertical blank
+;*******************************************************************************************************************************************************
+wait_vblank:
+              movem.l    d0-a6,-(sp)                                              ; copy registers into the stack
+              move.l     #236,d2                                                  ; line to wait: 304 236
+              bsr        wait_vline
+              movem.l    (sp)+,d0-a6                                              ; restore registers values from the stack
+              rts
+```
 ## Scorrimento dello sfondo
+```m68k
 
+;*******************************************************************************************************************************************************
+; Scrolls the background to the left.
+;*******************************************************************************************************************************************************
+scroll_background:
+              movem.l    d0-a6,-(sp)
+
+              move.w     bgnd_x,d0                                                ; x position of the part of background to draw
+              move.l     draw_buffer,a1                                           ; buffer where to draw                                                  
+              bsr        draw_background
+
+              ext.l      d0                                                       ; every 16 pixels draws a new column
+              divu       #16,d0
+              swap       d0
+              tst.w      d0                                                       ; remainder of bgnd_x/16 is zero?
+              beq        .draw_new_column
+              bra        .check_bgnd_end
+.draw_new_column:
+              add.w      #16,camera_x
+              add.w      #1,map_ptr
+              cmp.w      #269,map_ptr                                             ; end of map?
+              bge        .return
+
+              move.w     map_ptr,d0                                               ; map column
+              move.w     bgnd_x,d2                                                ; x position = bgnd_x - 16
+              sub.w      #16,d2
+              lea        bgnd_surface,a1
+              bsr        draw_tile_column                                         ; draws the column to the left of the viewport
+
+              move.w     bgnd_x,d2                                                ; x position = bgnd_x + VIEWPORT_WIDTH
+              add.w      #VIEWPORT_WIDTH,d2 
+              lea        bgnd_surface,a1
+              bsr        draw_tile_column                                         ; draws the column to the right of the viewport
+.check_bgnd_end:
+              cmp.w      #16+VIEWPORT_WIDTH,bgnd_x                                ; end of background surface?
+              ble        .incr_x
+              move.w     #SCROLL_SPEED,bgnd_x                                     ; resets x position of the part of background to draw
+              bra        .return
+.incr_x       add.w      #SCROLL_SPEED,bgnd_x                                     ; increases x position of the part of background to draw
+
+.return       movem.l    (sp)+,d0-a6
+              rts
+
+```
 ## Nascondere i primi 16 pixel per eliminare il disturbo
-
+```m68k
+copperlist:  
+; Let's start the display window 16 pixels after the default value, to cover the noise caused by shift during scrolling
+              dc.w       DIWSTRT,$2c91                                            ; display window start at ($91,$2c)
+```
 ## Double buffering
+```m68k
+
+;*******************************************************************************************************************************************************
+; Variables
+;*******************************************************************************************************************************************************
+
+view_buffer   dc.l       dbuffer1                                                 ; buffer displayed on screen
+draw_buffer   dc.l       dbuffer2                                                 ; drawing buffer (not visible)
+
+
+;*******************************************************************************************************************************************************
+; BSS DATA
+; Section containing zero-valued data.
+;*******************************************************************************************************************************************************
+              SECTION    bss_data,BSS_C
+
+dbuffer1      ds.b       (DISPLAY_PLANE_SIZE*N_PLANES)                            ; display buffers used for double buffering
+dbuffer2      ds.b       (DISPLAY_PLANE_SIZE*N_PLANES)  
+
+
+;*******************************************************************************************************************************************************
+; Swaps video buffers, causing draw_buffer to be displayed.
+;*******************************************************************************************************************************************************
+swap_buffers:
+              movem.l    d0-a6,-(sp)                                              ; copy registers into the stack
+
+              move.l     draw_buffer,d0                                           ; swaps the values ​​of draw_buffer and view_buffer
+              move.l     view_buffer,draw_buffer
+              move.l     d0,view_buffer
+              lea        bplpointers,a1                                           ; sets the bitplane pointers to the view_buffer 
+              moveq      #N_PLANES-1,d1                                            
+.loop:
+              move.w     d0,6(a1)                                                 ; copies low word
+              swap       d0                                                       ; swaps low and high word of d0
+              move.w     d0,2(a1)                                                 ; copies high word
+              swap       d0                                                       ; resets d0 to the initial condition
+              add.l      #DISPLAY_PLANE_SIZE,d0                                   ; points to the next bitplane
+              add.l      #8,a1                                                    ; points to next bplpointer
+              dbra       d1,.loop                                                 ; repeats the loop for all planes
+
+              movem.l    (sp)+,d0-a6                                              ; restore registers values from the stack
+              rts
+
+```
