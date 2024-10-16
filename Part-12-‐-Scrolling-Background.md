@@ -17,8 +17,14 @@ Ovviamente per visualizzare la porzione di sfondo inquadrata dalla telecamera us
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_scrolling2.png)
 
-* Copia colonne dalla mappa
-* Nascondere i primi 16 pixel per eliminare il disturbo
-* Double buffering
-* Attendere una linea del raster
-* Vertical Blank
+## Preparazione del codice
+
+## Disegno dello sfondo mediante Blitter
+
+## Vertical Blank
+
+## Scorrimento dello sfondo
+
+## Nascondere i primi 16 pixel per eliminare il disturbo
+
+## Double buffering
