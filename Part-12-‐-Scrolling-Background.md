@@ -1,7 +1,9 @@
-## Scorrimento basato sul Blitter
-Il videogioco che stiamo creando, un clone del famoso shoot'em up R-Type, richiede lo scorrimento dello sfondo verso sinistra.
+## Blitter-based scrolling
+The video game we are creating, a clone of the famous shoot'em up R-Type, requires the background to scroll to the left.
 
-La tecnica di scrolling che vogliamo usare è basata sul Blitter. Facendo riferimento alla figura seguente, abbiamo un'immagine dell'intero livello di gioco, lunga diversi schermi. Il rettangolo evidenziato in blue rappresenta la telecamera, che ha la stessa grandezza dello schermo, ed inquadra una parte del livello. Spostando la telecamera verso destra, otteniamo lo scorrimento del livello. Per visualizzare su schermo la parte inquadrata dalla telecamera, dobbiamo fare un blit della porzione inquadrata del livello sullo schermo.
+The scrolling technique we want to use is based on Blitter. The reason is that the code is simpler when you combine scrolling with sprite drawing. In fact, since we completely redraw the background at each frame, we can simply draw the sprites over the background without worrying about restoring the background. Also, managing hardware scrolling together with double buffering is complicated. Often the dual playfield mode is used: you have two overlapping screens. On the lower one you draw the scrolling background, using hardware scrolling. On the upper screen you draw the sprites, with double buffering. Obviously the background of the upper screen is transparent. However, this technique would require 8 bitplanes in total, 4 for each screen. It could only be used with Amigas equipped with an AGA chipset.
+
+Referring to the following figure, we have an image of the entire game level, several screens long. The rectangle highlighted in blue represents the camera, which has the same size as the screen, and frames a part of the level. By moving the camera to the right, we get the level to scroll. To display the part framed by the camera on the screen, we need to blit the framed portion of the level on the screen.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_scrolling1.png)
 
