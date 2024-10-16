@@ -170,7 +170,72 @@ draw_tile:
               rts
 ```
 
-## Disegno dello sfondo mediante Blitter
+## Background Drawing Using Blitter
+
+Now we need to create a routine that allows us to implement the camera seen in the previous figure, that is, one that can display a portion of the background surface, where we have drawn a part of the tilemap that represents the game level.
+We call this routine `draw_background` and it takes as parameters:
+* x coordinate of the camera in the background surface
+* address of the buffer in which to draw
+
+The routine uses the Blitter to copy a rectangular window of dimensions `(VIEWPORT_WIDTH+16) * VIEWPORT_HEIGHT` from the background surface to the screen.
+
+Since the x coordinate can be any and not necessarily a multiple of 16, we need to use the shift of the Blitter channel A.
+
+We calculate the source address to which the channel A should point as seen in part 11, that is, by adding a horizontal offset to the base address of `bgnd_surface`. The vertical offset is zero because we always start from y=0. The horizontal offset is obtained by dividing x by 8 and rounding to an even address.
+
+To calculate the shift value, we select the first 4 bits of x using a mask, which represent the shift value `S`.
+Since we want to make a shift to the left, we must first initialize the shift value to the maximum and then decrement it.
+To do this, we calculate the shift value as `15-S`. This value must be placed in the 4 most significant bits of the `BLTCON0` register. To position it correctly we need to perform 2 shifts of 8 and 4 positions to the left, for a total of 12.
+
+For the rest the routine makes a copy from channel A to channel D via Blitter. Pay attention to the values ​​of the modules, otherwise you will see a corrupted image.
+
+```m68k
+;******************************************************************************************************************************************************
+; Draw the background, copying it from background_surface via Blitter.
+;
+; parameters:
+;
+; d0.w - x position of the part of background to draw
+; a1   - buffer where to draw
+;******************************************************************************************************************************************************
+draw_background:
+              movem.l    d0-a6,-(sp)
+
+              moveq      #N_PLANES-1,d7
+              lea        bgnd_surface,a0
+              move.w     d0,d2
+              asr.w      #3,d0                                                    ; offset_x = x/8
+              and.w      #$fffe,d0                                                ; rounds to even addresses
+              ext.l      d0
+              add.l      d0,a0                                                    ; address of image to copy
+              and.w      #$000f,d2                                                ; selects the first 4 bits, which correspond to the shift
+              move.w     #$f,d3
+              sub.w      d2,d3
+              lsl.w      #8,d3                                                    ; moves the 4 shift bits to the position they occupy in BLTCON0
+              lsl.w      #4,d3
+              or.w       #$09f0,d3                                                ; inserts the 4 bits into the value to be assigned to BLTCON0
+.planeloop:
+              bsr        wait_blitter
+              move.l     a0,BLTAPT(a5)                                            ; channel A points to background surface
+              move.l     a1,BLTDPT(a5)                                            ; channel D points to draw buffer
+              move.w     #$ffff,BLTAFWM(a5)                                       ; no first word mask
+              move.w     #$0000,BLTALWM(a5)                                       ; masks last word
+              move.w     d3,BLTCON0(a5)                                            
+              move.w     #0,BLTCON1(a5)
+              move.w     #(BGND_WIDTH-VIEWPORT_WIDTH-16)/8,BLTAMOD(a5) 
+              move.w     #(DISPLAY_WIDTH-VIEWPORT_WIDTH-16)/8,BLTDMOD(a5)
+              move.w     #VIEWPORT_HEIGHT<<6+(VIEWPORT_WIDTH/16)+1,BLTSIZE(a5)
+              move.l     a0,d0
+              add.l      #BGND_PLANE_SIZE,d0                                      ; points a0 to the next plane
+              move.l     d0,a0
+              move.l     a1,d0
+              add.l      #DISPLAY_PLANE_SIZE,d0                                   ; points a1 to the next plane
+              move.l     d0,a1
+              dbra       d7,.planeloop
+
+              movem.l    (sp)+,d0-a6
+              rts
+```
 
 ## Vertical Blank
 
