@@ -238,6 +238,16 @@ draw_background:
 ```
 
 ## Vertical Blank
+
+In un precedente episodio abbiamo visto che il pennello elettronico forma l'immagine video per linee, partendo dall'alto. Una scansione completa impiega 1/50 di secondo nel formato PAL.
+Quando il pennello elettronico raggiunge la parte bassa dello schermo, si riposiziona in alto. Questo istante viene definito vertical blanking.
+Possiamo utilizzare questo segnale per temporizzare il nostro videogioco, infatti il vertical blank avviene ogni 1/50 di secondo.
+Iniziamo a scrivere una routine che attende che il pennello elettronico raggiunga una data linea.
+La posizione del pennello elettronico viene riportata nei bit 8-16 del registro VPOSR. Usiamo l'and con la maschera $1ff00 per selezionare solo i bit 8-16.
+Il valore della linea da aspettare viene shiftato a sinistra di 8 per allinearlo con i bit 8-16 di VPOSR. Quindi viene fatto un confronto e si ripete il loop finché il confronto non è zero.
+
+La routine wait_vblank, che aspetta il vertical blank, utilizza la wait_vline.
+
 ```m68k
 ;*******************************************************************************************************************************************************
 ; Waits for the electronic beam to reach a given line.
@@ -270,6 +280,9 @@ wait_vblank:
               movem.l    (sp)+,d0-a6                                              ; restore registers values from the stack
               rts
 ```
+
+La wait_vblank va richiamata nel main loop, in modo che ogni iterazione del loop avvenga ogni 1/50 di secondo.
+
 ## Scorrimento dello sfondo
 ```m68k
 
