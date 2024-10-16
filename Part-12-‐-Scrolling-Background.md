@@ -21,18 +21,33 @@ Obviously, to display the portion of the background shown by the camera we use t
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_scrolling2.png)
 
 ## Inizializzazione del background
+Adesso è venuto il momento di mettere in pratica le nozioni teoriche viste in precedenza.
+Per il programma di esempio riusiamo in parte il codice sorgente della parte 11.
 
-;**************************************************************************************************************************************************************************
+Abbiamo bisogno di allocare memoria per la superficie del background, larga 2 volte la larghezza del display + 2*16 pixel per le due colonne di tile ai bordi. Utilizziamo il segmento BSS_C che può contenere soltanto dati con valore zero, allocati nella memoria CHIP. Definiamo anche delle costanti per le dimensioni di questa superficie.
+
+```m68k
+;******************************************************************************************************************************************************
+; Constants
+;******************************************************************************************************************************************************
+...
+BGND_WIDTH         EQU 2*DISPLAY_WIDTH+2*16
+BGND_HEIGHT        EQU 192
+BGND_PLANE_SIZE    EQU BGND_HEIGHT*(BGND_WIDTH/8)
+BGND_ROW_SIZE      EQU (BGND_WIDTH/8)
+
+...
+
+;*******************************************************************************************************************************************************
 ; BSS DATA
 ; Section containing zero-valued data.
-;**************************************************************************************************************************************************************************
+;*******************************************************************************************************************************************************
 
               SECTION    bss_data,BSS_C
-
-dbuffer1      ds.b       (DISPLAY_PLANE_SIZE*N_PLANES)                            ; display buffers used for double buffering
-dbuffer2      ds.b       (DISPLAY_PLANE_SIZE*N_PLANES)                                  
-
+              
+              ....
 bgnd_surface  ds.b       (BGND_PLANE_SIZE*N_PLANES)                               ; invisible surface used for scrolling background
+```
 
 ## Disegno dello sfondo mediante Blitter
 
