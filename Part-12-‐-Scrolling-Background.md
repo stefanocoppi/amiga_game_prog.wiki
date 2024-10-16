@@ -20,11 +20,11 @@ Obviously, to display the portion of the background shown by the camera we use t
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_scrolling2.png)
 
-## Inizializzazione del background
-Adesso è venuto il momento di mettere in pratica le nozioni teoriche viste in precedenza.
-Per il programma di esempio riusiamo in parte il codice sorgente della parte 11.
+## Background initialization
+Now it's time to put into practice the theoretical notions seen previously.
+For the example program we reuse part of the source code from part 11.
 
-Abbiamo bisogno di allocare memoria per la superficie del background, larga 2 volte la larghezza del display + 2*16 pixel per le due colonne di tile ai bordi. Utilizziamo il segmento BSS_C che può contenere soltanto dati con valore zero, allocati nella memoria CHIP. Definiamo anche delle costanti per le dimensioni di questa superficie. Definiamo anche la variabile map_ptr che contiene l'indice della prossima colonna della tilemap da disegnare.
+We need to allocate memory for the background surface, 2 times the width of the display + 2*16 pixels for the two columns of tiles at the edges. We use the BSS_C segment that can only contain zero-value data, allocated in CHIP memory. We also define constants for the dimensions of this surface. We also define the `map_ptr` variable that contains the index of the next column of the tilemap to be drawn.
 
 ```m68k
 ;******************************************************************************************************************************************************
@@ -57,7 +57,13 @@ bgnd_surface  ds.b       (BGND_PLANE_SIZE*N_PLANES)                             
 
 La superficie del background va inizializzata con la prima porzione della tilemap. Per fare ciò creiamo la routine init_background che riusa la routine draw_tile_column vista nella parte 11, con qualche leggera modifica per adattarla a disegnare sulla superficie del background. Disegniamo prima la parte che sarà visibile nella camera, composta da 20 colonne larghe 16 pixel ciascuna, per un totale quindi di 320 pixel. Poi disegniamo la colonna a destra della camera, che contiene la parte di mappa che diventerà visibile durante lo scroll e ripetiamo la stessa colonna alla sinistra della camera, invisibile, ma che servirà per ottenere lo stesso contenuto nelle due parti della superficie del background, come visto nello scenario D ed E della figura precedente.
 
-Di seguito il codice:
+The background surface must be initialized with the first portion of the tilemap. To do this, we create the `init_background` routine that reuses the `draw_tile_column` routine seen in part 11, with some slight modifications to adapt it to draw on the background surface.
+
+We first draw the part that will be visible in the camera, composed of 20 columns 16 pixels wide each, for a total of 320 pixels.
+
+Then we draw the column to the right of the camera, which contains the part of the map that will become visible during the scroll and we repeat the same column to the left of the camera, invisible, but which will serve to obtain the same content in the two parts of the background surface, as seen in scenario D and E of the previous figure.
+
+Below is the code:
 
 ```m68k
 ;*******************************************************************************************************************************************************
