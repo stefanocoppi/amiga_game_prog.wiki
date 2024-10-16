@@ -22,6 +22,17 @@ Obviously, to display the portion of the background shown by the camera we use t
 
 ## Inizializzazione del background
 
+;**************************************************************************************************************************************************************************
+; BSS DATA
+; Section containing zero-valued data.
+;**************************************************************************************************************************************************************************
+
+              SECTION    bss_data,BSS_C
+
+dbuffer1      ds.b       (DISPLAY_PLANE_SIZE*N_PLANES)                            ; display buffers used for double buffering
+dbuffer2      ds.b       (DISPLAY_PLANE_SIZE*N_PLANES)                                  
+
+bgnd_surface  ds.b       (BGND_PLANE_SIZE*N_PLANES)                               ; invisible surface used for scrolling background
 
 ## Disegno dello sfondo mediante Blitter
 
