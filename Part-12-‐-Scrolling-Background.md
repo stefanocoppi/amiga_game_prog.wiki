@@ -24,7 +24,7 @@ Obviously, to display the portion of the background shown by the camera we use t
 Adesso è venuto il momento di mettere in pratica le nozioni teoriche viste in precedenza.
 Per il programma di esempio riusiamo in parte il codice sorgente della parte 11.
 
-Abbiamo bisogno di allocare memoria per la superficie del background, larga 2 volte la larghezza del display + 2*16 pixel per le due colonne di tile ai bordi. Utilizziamo il segmento BSS_C che può contenere soltanto dati con valore zero, allocati nella memoria CHIP. Definiamo anche delle costanti per le dimensioni di questa superficie.
+Abbiamo bisogno di allocare memoria per la superficie del background, larga 2 volte la larghezza del display + 2*16 pixel per le due colonne di tile ai bordi. Utilizziamo il segmento BSS_C che può contenere soltanto dati con valore zero, allocati nella memoria CHIP. Definiamo anche delle costanti per le dimensioni di questa superficie. Definiamo anche la variabile map_ptr che contiene l'indice della prossima colonna della tilemap da disegnare.
 
 ```m68k
 ;******************************************************************************************************************************************************
@@ -37,6 +37,12 @@ BGND_PLANE_SIZE    EQU BGND_HEIGHT*(BGND_WIDTH/8)
 BGND_ROW_SIZE      EQU (BGND_WIDTH/8)
 
 ...
+
+;*******************************************************************************************************************************************************
+; Variables
+;*******************************************************************************************************************************************************
+...
+map_ptr       dc.w       0
 
 ;*******************************************************************************************************************************************************
 ; BSS DATA
