@@ -340,6 +340,18 @@ scroll_background:
               rts
 ```
 
+The `scroll_background `routine must be called in the main loop, just after the `wait_vblank`:
+
+```m68k
+mainloop:
+              bsr        wait_vblank
+
+              bsr        scroll_background
+              
+              btst       #6,$bfe001                                               ; left mouse button pressed?
+              bne        mainloop 
+```
+
 ## Hide the first 16 pixels to remove noise
 If you try to run the program now, you will notice that at the far left of the screen there are black pixels that go back and forth. They are due to the shift we make for scrolling. To avoid seeing this part, we can move the beginning of the display window 16 pixels forward, acting on the `DIWSTRT` register, as shown below:
 
