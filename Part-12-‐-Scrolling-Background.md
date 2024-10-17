@@ -363,7 +363,7 @@ copperlist:
 
 ## Double buffering
 
-If we make changes to the screen while the electronic brush is drawing it, we see some noise in the image.
+If we make changes to the screen while the electron beam is drawing it, we see some noise in the image.
 To avoid this, the double buffering technique was invented.
 
 To implement it, we create 2 video buffers, in the zeroed data segment, in CHIP RAM.
@@ -419,7 +419,7 @@ swap_buffers:
 
 ## Conclusions
 
-You can find the full source code here.
+You can find the full source code [here](https://github.com/stefanocoppi/amiga_game_prog/blob/master/src/part12/part12.s).
 Running the program we created will scroll the entire R-Type level 1. You can adjust the scrolling speed by adjusting the constant `SCROLL_SPEED`.
 
 [Youtube Video here](https://youtu.be/bwC2xeQRU5w)
