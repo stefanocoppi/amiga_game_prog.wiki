@@ -340,7 +340,7 @@ scroll_background:
               rts
 ```
 
-The `scroll_background `routine must be called in the main loop, just after the `wait_vblank`:
+The `scroll_background ` routine must be called in the main loop, just after the `wait_vblank`. This way we are sure that it will be executed every 1/50 of a second.
 
 ```m68k
 mainloop:
