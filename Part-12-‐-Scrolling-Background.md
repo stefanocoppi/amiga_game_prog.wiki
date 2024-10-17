@@ -8,7 +8,7 @@ Referring to the following figure, we have an image of the entire game level, se
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_scrolling1.png)
 
-We saw in episode 11 that we don't have enough memory to store the entire level as a single image. To overcome this problem we used a tilemap to represent the level.
+We saw in [episode 11](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-11-%E2%80%90-Tiles-and-tilemaps) that we don't have enough memory to store the entire level as a single image. To overcome this problem we used a tilemap to represent the level.
 
 So how do we achieve scrolling using tilemap?
 
