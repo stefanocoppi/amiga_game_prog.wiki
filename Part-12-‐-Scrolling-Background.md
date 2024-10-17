@@ -24,7 +24,7 @@ Obviously, to display the portion of the background shown by the camera we use t
 Now it's time to put into practice the theoretical notions seen previously.
 For the example program we reuse part of the source code from [part 11](https://github.com/stefanocoppi/amiga_game_prog/blob/master/src/part11/part11.s).
 
-We need to allocate memory for the background surface, 2 times the width of the display + 2*16 pixels for the two columns of tiles at the edges. We use the BSS_C segment that can only contain zero-value data, allocated in CHIP memory. We also define constants for the dimensions of this surface. We also define the `map_ptr` variable that contains the index of the next column of the tilemap to be drawn.
+We need to allocate memory for the background surface, 2 times the width of the display + 2*16 pixels for the two columns of tiles at the edges. We use the BSS_C segment that can only contain zero-value data, allocated in CHIP memory. We define constants for the dimensions of this surface. We also define the `map_ptr` variable that contains the index of the next column of the tilemap to be drawn.
 
 ```m68k
 ;******************************************************************************************************************************************************
