@@ -35,7 +35,9 @@ BGND_WIDTH         EQU 2*DISPLAY_WIDTH+2*16
 BGND_HEIGHT        EQU 192
 BGND_PLANE_SIZE    EQU BGND_HEIGHT*(BGND_WIDTH/8)
 BGND_ROW_SIZE      EQU (BGND_WIDTH/8)
-
+VIEWPORT_HEIGHT    EQU 192
+VIEWPORT_WIDTH     EQU 320
+SCROLL_SPEED       EQU 1
 ...
 
 ;*******************************************************************************************************************************************************
