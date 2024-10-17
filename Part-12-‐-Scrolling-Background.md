@@ -240,14 +240,14 @@ draw_background:
 
 ## Vertical Blank
 
-In un precedente episodio abbiamo visto che il pennello elettronico forma l'immagine video per linee, partendo dall'alto. Una scansione completa impiega 1/50 di secondo nel formato europeo PAL.
-Quando il pennello elettronico raggiunge la parte finale dello schermo, il fascio di elettroni viene spento e si riposiziona in alto. Questo istante viene definito vertical blanking, dato che appunto il fascio di elettroni viene spento (blank).
-Possiamo utilizzare questo segnale per temporizzare il nostro videogioco, infatti il vertical blank avviene ogni 1/50 di secondo.
-Iniziamo a scrivere una routine che attende che il pennello elettronico raggiunga una data linea.
-La posizione del pennello elettronico viene riportata nei bit 8-16 del registro VPOSR. Usiamo l'and con la maschera $1ff00 per selezionare solo i bit 8-16.
-Il valore della linea da aspettare viene shiftato a sinistra di 8 per allinearlo con i bit 8-16 di VPOSR. Quindi viene fatto un confronto e si ripete il loop finché il confronto non è zero.
+In a previous episode we saw that the electron beam forms the video image in lines, starting from the top. A complete scan takes 1/50 of a second in the European PAL format.
+When the electron beam reaches the end of the screen, the electron beam is turned off and repositions itself at the top. This instant is called vertical blanking, since the electron beam is turned off (blank).
+We can use this signal to time our video game, in fact the vertical blank occurs every 1/50 of a second.
+Let's start writing a routine that waits for the electron brush to reach a given line.
+The position of the electron beam is reported in bits 8-16 of the `VPOSR` register. We use the and with the mask $1ff00 to select only bits 8-16.
+The value of the line to wait for is shifted to the left by 8 to align it with bits 8-16 of VPOSR. Then a comparison is made and the loop is repeated until the comparison is zero.
 
-La routine wait_vblank, che aspetta il vertical blank, utilizza la wait_vline.
+The wait_vblank routine, which waits for the vertical blank, uses the wait_vline.
 
 ```m68k
 ;*******************************************************************************************************************************************************
@@ -282,17 +282,17 @@ wait_vblank:
               rts
 ```
 
-La wait_vblank va richiamata nel main loop, in modo che ogni iterazione del loop avvenga ogni 1/50 di secondo.
+The wait_vblank should be called in the main loop, so that each iteration of the loop occurs every 1/50 of a second.
 
-## Scorrimento dello sfondo
+## Background scrolling
 
-Per fare scorrere verso destra la telecamera, creiamo la routine `scroll_background`. Questa,per prima cosa, disegna lo sfondo inquadrato dalla telecamera, usando la routine `draw_background ` vista in precedenza.
+To scroll the camera to the right, we create the routine `scroll_background`. This first draws the background framed by the camera, using the routine `draw_background` seen previously.
 
-Ogni 16 pixel disegna due colonne di nuovi tile, ai lati non visibili della telecamera. Si incrementa di 16 la posizione della telecamera e si incrementa il puntatore alla tilemap. Se si è giunti al termine della tilemap, la routine ritorna immediatamente in modo da bloccare lo scroll.
+Every 16 pixels it draws two columns of new tiles, on the non-visible sides of the camera. The camera position is incremented by 16 and the tilemap pointer is incremented. If the end of the tilemap has been reached, the routine immediately returns to stop the scroll.
 
-Se la telecamera ha raggiunto l'estremità del background, si riposiziona all'inizio. Altrimenti si incrementa la posizione x della camera.
+If the camera has reached the end of the background, it repositions itself to the beginning. Otherwise, the x position of the camera is incremented.
 
-La costante SCROLL_SPEED definisce la velocità di movimento della telecamera in pixel / 50esimo di secondo.
+The constant `SCROLL_SPEED ` defines the speed of the camera movement in pixels / 50th of a second.
 
 ```m68k
 
@@ -339,8 +339,8 @@ scroll_background:
               rts
 ```
 
-## Nascondere i primi 16 pixel per eliminare il disturbo
-Se provate ad eseguire adesso il programma, noterete che all'estremità sinistra dello schermo appaiono dei pixel neri che vanno avanti ed indietro. Sono dovuti allo shift che facciamo per lo scrolling. Per evitare di visualizzare questa parte, possiamo spostare 16 pixel in avanti l'inizio della display window, agendo sul registro `DIWSTRT`, come mostrato di seguito:
+## Hide the first 16 pixels to remove noise
+If you try to run the program now, you will notice that at the far left of the screen there are black pixels that go back and forth. They are due to the shift we make for scrolling. To avoid seeing this part, we can move the beginning of the display window 16 pixels forward, acting on the `DIWSTRT` register, as shown below:
 
 ```m68k
 copperlist:  
@@ -350,13 +350,13 @@ copperlist:
 
 ## Double buffering
 
-Se apportiamo modifiche allo schermo mentre il pennello elettronico lo sta disegnando, si vedono dei disturbi all'immagine.
-Per evitarli è stata inventata la tecnica del double buffering. 
+If we make changes to the screen while the electronic brush is drawing it, we see some noise in the image.
+To avoid this, the double buffering technique was invented.
 
-Per implementarla, creiamo 2 buffer video, nel segmento dei dati azzerati, in CHIP RAM.
-Definiamo due puntatori ai buffer video, chiamati `view_buffer `e `draw_buffer`.
-Per tutte le operazioni di disegno usiamo il `draw_buffer`, che non è visibile. Il `view_buffer `invece è visibile, infatti i bitplane pointers punteranno ad esso.
-Ad ogni vertical blank richiameremo la routine `swap_buffers`, che scambierà i due puntatori draw_buffer e view_buffer, provocando la visualizzazione del draw_buffer. I bitplanes pointers vengono fatti puntare a view_buffer.
+To implement it, we create 2 video buffers, in the zeroed data segment, in CHIP RAM.
+We define two pointers to the video buffers, called `view_buffer` and `draw_buffer`.
+For all drawing operations we use the `draw_buffer`, which is not visible. The `view_buffer` instead is visible, in fact the bitplane pointers will point to it.
+At each vertical blank we will call the routine `swap_buffers`, which will exchange the two pointers draw_buffer and view_buffer, causing the draw_buffer to be displayed. The bitplane pointers are made to point to view_buffer.
 
 
 ```m68k
@@ -404,10 +404,10 @@ swap_buffers:
 
 ```
 
-## Conclusioni
+## Conclusions
 
-Potete trovare il codice sorgente completo qui.
-Eseguendo il programma che abbiamo creato, otterrete lo scorrimento dell'intero livello 1 di R-Type. Potete regolare la velocità di scorrimento agendo sulla costante `SCROLL_SPEED`.
+You can find the full source code here.
+Running the program we created will scroll the entire R-Type level 1. You can adjust the scrolling speed by adjusting the constant `SCROLL_SPEED`.
 
 
 
