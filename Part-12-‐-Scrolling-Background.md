@@ -240,8 +240,8 @@ draw_background:
 
 ## Vertical Blank
 
-In un precedente episodio abbiamo visto che il pennello elettronico forma l'immagine video per linee, partendo dall'alto. Una scansione completa impiega 1/50 di secondo nel formato PAL.
-Quando il pennello elettronico raggiunge la parte bassa dello schermo, si riposiziona in alto. Questo istante viene definito vertical blanking.
+In un precedente episodio abbiamo visto che il pennello elettronico forma l'immagine video per linee, partendo dall'alto. Una scansione completa impiega 1/50 di secondo nel formato europeo PAL.
+Quando il pennello elettronico raggiunge la parte finale dello schermo, il fascio di elettroni viene spento e si riposiziona in alto. Questo istante viene definito vertical blanking, dato che appunto il fascio di elettroni viene spento (blank).
 Possiamo utilizzare questo segnale per temporizzare il nostro videogioco, infatti il vertical blank avviene ogni 1/50 di secondo.
 Iniziamo a scrivere una routine che attende che il pennello elettronico raggiunga una data linea.
 La posizione del pennello elettronico viene riportata nei bit 8-16 del registro VPOSR. Usiamo l'and con la maschera $1ff00 per selezionare solo i bit 8-16.
@@ -276,7 +276,7 @@ wait:
 ;*******************************************************************************************************************************************************
 wait_vblank:
               movem.l    d0-a6,-(sp)                                              ; copy registers into the stack
-              move.l     #236,d2                                                  ; line to wait: 304 236
+              move.l     #304,d2                                                  ; line to wait: 304
               bsr        wait_vline
               movem.l    (sp)+,d0-a6                                              ; restore registers values from the stack
               rts
@@ -286,11 +286,11 @@ La wait_vblank va richiamata nel main loop, in modo che ogni iterazione del loop
 
 ## Scorrimento dello sfondo
 
-Per fare scorrere verso destra la telecamera, creiamo la routine scroll_background. Questa per prima cosa disegna lo sfondo inquadrato dalla telecamera, usando la routine draw_background vista prima.
+Per fare scorrere verso destra la telecamera, creiamo la routine `scroll_background`. Questa,per prima cosa, disegna lo sfondo inquadrato dalla telecamera, usando la routine `draw_background ` vista in precedenza.
 
-Ogni 16 pixel disegna due colonne di nuovi tile, ai lati non visibili della telecamera. Si incrementa di 16 la posizione della telecamera e si incrementa il puntatore alla tilemap. Se si è giunti al termine della tilemap, ritorna subito.
+Ogni 16 pixel disegna due colonne di nuovi tile, ai lati non visibili della telecamera. Si incrementa di 16 la posizione della telecamera e si incrementa il puntatore alla tilemap. Se si è giunti al termine della tilemap, la routine ritorna immediatamente in modo da bloccare lo scroll.
 
-Se la telecamera ha raggiunto l' estremità del background, si riposiziona all'inizio. Altrimenti si incrementa la posizione x della camera.
+Se la telecamera ha raggiunto l'estremità del background, si riposiziona all'inizio. Altrimenti si incrementa la posizione x della camera.
 
 La costante SCROLL_SPEED definisce la velocità di movimento della telecamera in pixel / 50esimo di secondo.
 
@@ -337,23 +337,26 @@ scroll_background:
 
 .return       movem.l    (sp)+,d0-a6
               rts
-
 ```
+
 ## Nascondere i primi 16 pixel per eliminare il disturbo
+Se provate ad eseguire adesso il programma, noterete che all'estremità sinistra dello schermo appaiono dei pixel neri che vanno avanti ed indietro. Sono dovuti allo shift che facciamo per lo scrolling. Per evitare di visualizzare questa parte, possiamo spostare 16 pixel in avanti l'inizio della display window, agendo sul registro `DIWSTRT`, come mostrato di seguito:
+
 ```m68k
 copperlist:  
 ; Let's start the display window 16 pixels after the default value, to cover the noise caused by shift during scrolling
               dc.w       DIWSTRT,$2c91                                            ; display window start at ($91,$2c)
 ```
+
 ## Double buffering
 
-Se apportiamo modifiche allo schermo mentre il pennello elettronico lo sta disegnando, si vedono dei disturbi all' immagine.
-Per evitarli e' stata inventata la tecnica del double buffering. 
+Se apportiamo modifiche allo schermo mentre il pennello elettronico lo sta disegnando, si vedono dei disturbi all'immagine.
+Per evitarli è stata inventata la tecnica del double buffering. 
 
-Creiamo 2 buffer video, nel segmento dei dati azzerati, in CHIP RAM.
-Definiamo due puntatori ai buffer video, chiamati view_buffer e draw_buffer.
-Per tutte le operazioni di disegno usiamo il draw_buffer, che non è visibile. Il view_buffer invece e' visibile, infatti i bitplane pointers punteranno ad esso.
-Ad ogni vblank richiameremo la routine swap_buffers, che scambierà i due puntatori draw_buffer e view_buffer, provocando la visualizzazione del draw_buffer. I bitplanes pointers vengono fatti puntare a view_buffer.
+Per implementarla, creiamo 2 buffer video, nel segmento dei dati azzerati, in CHIP RAM.
+Definiamo due puntatori ai buffer video, chiamati `view_buffer `e `draw_buffer`.
+Per tutte le operazioni di disegno usiamo il `draw_buffer`, che non è visibile. Il `view_buffer `invece è visibile, infatti i bitplane pointers punteranno ad esso.
+Ad ogni vertical blank richiameremo la routine `swap_buffers`, che scambierà i due puntatori draw_buffer e view_buffer, provocando la visualizzazione del draw_buffer. I bitplanes pointers vengono fatti puntare a view_buffer.
 
 
 ```m68k
@@ -400,3 +403,11 @@ swap_buffers:
               rts
 
 ```
+
+## Conclusioni
+
+Potete trovare il codice sorgente completo qui.
+Eseguendo il programma che abbiamo creato, otterrete lo scorrimento dell'intero livello 1 di R-Type. Potete regolare la velocità di scorrimento agendo sulla costante `SCROLL_SPEED`.
+
+
+
