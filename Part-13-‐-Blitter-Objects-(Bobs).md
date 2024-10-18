@@ -40,8 +40,17 @@ At this point we need a logic function that implements the following logic:
 The value to insert in bits 0-7 of BLTCON0 is equal to `$CA`.
 I will avoid the theoretical demonstration of how to get this value.
 
-## Masking the last word
+## Shifting and Masking the last word
 
+In part 12 we saw that to copy an image with the Blitter in an x ​​position that is not a multiple of 16 we need to use the shift register. This explains why we used the A, B channels for the mask and the image, since only these two channels have the shifter.
+
+When we perform a shift to the right, the bits that enter from the left are set to zero for the first word, while those that exit from the previous word are used for the others. The bits that exit to the left of the last word would instead end up in the first word of the next line. But this behavior is not wanted, because it alters the image.
+
+To avoid altering the sprite image during the shift, we must add 16 zeroed pixels after each line of the image. This empty space will accommodate the bits that exit from the shift of the last word and therefore the image will remain intact. Some graphics export tools are able to add this strip of 16 zeroed pixels to the image. However, adding the empty strip increases the size of the sprite images.
+
+Is there a way to avoid the increase in size?
+
+Let's remember that the Blitter allows us to mask the first and last word of the A channel. In this case we must set the mask of the last word to $0000, so that the background is always taken for the entire 16 pixel word. Obviously we must increase the horizontal size of the Blitter window by 1 word compared to the width of the image.
 
 
 ## Disegno del Bob
