@@ -53,5 +53,26 @@ Is there a way to avoid the increase in size?
 Let's remember that the Blitter allows us to mask the first and last word of the A channel. In this case we must set the mask of the last word to $0000, so that the background is always taken for the entire 16 pixel word. Obviously we must increase the horizontal size of the Blitter window by 1 word compared to the width of the image.
 
 
-## Disegno del Bob
+## Bob Drawing
+
+Now we can try to draw a Bob over the scrolling background seen in part 12. We will reuse the code of part 12.
+
+As an image we use the R-Type player's spaceship, shown in the following figure.
+
+First we export the raw file and the mask using the amigeconv tool:
+
+Now we load the two images into the ram chip segment:
+
+To draw the Bob we create a new routine, called `draw_bob`. We try to make it as generic as possible, because we will use it very often. The input parameters are the following:
+* a
+* b
+
+```m68k
+```
+
+The complete code can be found here.
+
+By running the code we will get the output in the following image and video linked below.
+
+
 
