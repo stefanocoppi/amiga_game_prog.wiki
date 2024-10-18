@@ -24,9 +24,25 @@ The `image.mask` file will contain the mask, in raw format.
 
 ## Configuring Blitter Channels and Logic Function
 
+How do we use the mask with the Blitter?
+
+We need to configure the Blitter DMA channels as follows:
+* channel A: mask
+* channel B: Bob image
+* channel C: background
+* channel D: background
+
+At this point we need a logic function that implements the following logic:
+* we read each pixel of the mask
+* if the pixel is 1 then we copy the pixel of the Bob image (channel B) to D
+* if the pixel is 0 then we copy the corresponding pixel of the background (channel C) to D
+
+The value to insert in bits 0-7 of BLTCON0 is equal to `$CA`.
+I will avoid the theoretical demonstration of how to get this value.
+
+## Masking the last word
 
 
-## Uso della mascheratura dell'ultima Word
 
 ## Disegno del Bob
 
