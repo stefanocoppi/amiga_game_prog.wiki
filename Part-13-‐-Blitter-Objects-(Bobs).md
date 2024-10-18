@@ -68,6 +68,80 @@ To draw the Bob we create a new routine, called `draw_bob`. We try to make it as
 * b
 
 ```m68k
+;*****************************************************************************************************************************************
+; Draws a Bob using the blitter.
+;
+; parameters:
+; a0   - Bob's image address
+; a1   - Bob's mask address
+; a2   - destination video buffer address
+; d0.w - x-coordinate of Bob in px
+; d1.w - y-coordinate of Bob in px
+; d2.w - width in px
+; d3.w - height in px
+;*****************************************************************************************************************************************
+draw_bob:
+              movem.l    d0-a6,-(sp)
+
+    ; calculates destination address (D channel)
+              mulu.w     #DISPLAY_ROW_SIZE,d1                                     ; offset_y = y * DISPLAY_ROW_SIZE
+              add.l      d1,a2                                                    ; adds offset_y to destination address
+              move.w     d0,d6                                                    ; copies x
+              lsr.w      #3,d0                                                    ; offset_x = x/8
+              and.w      #$fffe,d0                                                ; makes offset_x even
+              add.w      d0,a2                                                    ; adds offset_x to destination address
+              
+    ; calculates the shift value for channels A,B
+              and.w      #$000f,d6                                                ; selects the first 4 bits of x
+              lsl.w      #8,d6                                                    ; moves the shift value to the upper nibble
+              lsl.w      #4,d6                                                    ; so as to have the value to insert in BLTCON1
+              move.w     d6,d5                                                    ; copy to calculate the value to insert in BLTCON0
+              or.w       #$0fca,d5                                                ; value to insert in BLTCON0
+                                                                                  ; logic function LF = $ca
+
+    ; calculates the size of a BOB bitplane
+              lsr.w      #3,d2                                                    ; width/8
+              and.w      #$fffe,d2                                                ; makes even
+              move.w     d2,d0                                                    ; copy
+              mulu       d3,d2                                                    ; multiplies by the height
+
+    ; calculates the modulus of channels C,D
+              add.w      #2,d0                                                    ; adds 2 to the width in bytes, due to the shift
+              move.w     #DISPLAY_ROW_SIZE,d4                                     ; screen width in bytes
+              sub.w      d0,d4                                                    ; modulus (d4) = screen_width - bob_width
+    
+    ; calculates the blit size
+              lsl.w      #6,d3                                                    ; height<<6
+              lsr.w      #1,d0                                                    ; width/2 (in word)
+              or         d0,d3                                                    ; combines the dimensions into the value to be inserted into BLTSIZE
+
+    ; initializes the registers that remain constant
+              bsr        wait_blitter
+              move.w     #$ffff,BLTAFWM(a5)                                       ; first word of channel A: no mask
+              move.w     #$0000,BLTALWM(a5)                                       ; last word of channel A: reset all bits
+              move.w     d6,BLTCON1(a5)                                           ; shift value for channel A
+              move.w     d5,BLTCON0(a5)                                           ; activates all 4 channels,logic_function=$CA,shift
+              move.w     #$fffe,BLTAMOD(a5)                                       ; modulus -2 to go back 2 bytes due to the extra word introduced for the shift
+              move.w     #$fffe,BLTBMOD(a5)
+              move.w     d4,BLTCMOD(a5)                                           ; modules for channels C,D
+              move.w     d4,BLTDMOD(a5)
+              moveq      #N_PLANES-1,d7                                           ; number of cycle repetitions
+
+    ; copy cycle for each bitplane
+.plane_loop:
+              bsr        wait_blitter
+              move.l     a1,BLTAPT(a5)                                            ; channel A: Bob's mask
+              move.l     a0,BLTBPT(a5)                                            ; channel B: Bob's image
+              move.l     a2,BLTCPT(a5)                                            ; channel C: draw buffer
+              move.l     a2,BLTDPT(a5)                                            ; channel D: draw buffer
+              move.w     d3,BLTSIZE(a5)                                           ; blit size and starts blit operation
+
+              add.l      d2,a0                                                    ; points to the next bitplane
+              add.l      #DISPLAY_PLANE_SIZE,a2                                         
+              dbra       d7,.plane_loop                                           ; repeats the cycle for each bitplane
+
+              movem.l    (sp)+,d0-a6
+              rts
 ```
 
 The complete code can be found here.
