@@ -7,9 +7,24 @@ Given all these limitations, it is not possible to use only hardware sprites to 
 Then there is the possibility of drawing sprites using the Blitter. In jargon these sprites are called **"Bobs"** or Blitter OBjects.
 Below we will see how to draw a Bob with the Blitter.
 
-## Concetto di maschera
+## Mask concept
 
-## Configurazione dei canali del Blitter e della logica function
+A basic requirement of a sprite is that it must have a transparent background.
+How do we indicate the solid and transparent parts of a sprite image?
+
+We use the concept of **mask**. This is a 1-bitplane image, where the transparent parts are set to zero, while the solid parts are set to one. The image below shows a sprite and its mask.
+
+It is possible to automatically generate the mask from the color image of the sprite. Using the `amigeconv` tool we need to type the following command:
+
+```
+amigeconv -f bitplane -m image.png image.mask
+```
+
+The `image.mask` file will contain the mask, in raw format.
+
+## Configuring Blitter Channels and Logic Function
+
+
 
 ## Uso della mascheratura dell'ultima Word
 
