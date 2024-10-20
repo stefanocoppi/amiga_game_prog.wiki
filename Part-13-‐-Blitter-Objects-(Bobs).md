@@ -46,7 +46,7 @@ I will avoid the theoretical demonstration of how to get this value.
 
 In part 12 we saw that, to copy an image with the Blitter in an x ​​position that is not a multiple of 16, we need to use the shift register. This explains why we used the A, B channels for the mask and the image, since only these two channels have the shifter.
 
-When we perform a shift to the right, the bits that enter from the left are set to zero for the first word, while those that exit from the previous word are used for the others. The bits that exit to the left of the last word would instead end up in the first word of the next line. But this behavior is not wanted, because it alters the image.
+When we perform a shift to the right, the bits that enter from the left are set to zero for the first word, while those that exit from the previous word enter in the next one. The bits that exit to the right of the last word would instead end up in the first word of the next line. But this behavior is not wanted, because it alters the image. The following image exemplifies the previous explanation.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_shift.drawio.png)
 
