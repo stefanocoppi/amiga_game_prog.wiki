@@ -7,7 +7,7 @@ Given all these limitations, it is not possible to use only hardware sprites to 
 Then there is the possibility of drawing sprites using the Blitter. In jargon these sprites are called **"Bobs"** or Blitter OBjects.
 Below we will see how to draw a Bob.
 
-## Mask concept
+## Mask
 
 A basic requirement of a sprite is that it must have a transparent background.
 How do we indicate the solid and transparent parts of a sprite image?
