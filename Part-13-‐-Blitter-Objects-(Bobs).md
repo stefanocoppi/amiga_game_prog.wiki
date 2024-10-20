@@ -48,6 +48,8 @@ In part 12 we saw that, to copy an image with the Blitter in an x ​​position
 
 When we perform a shift to the right, the bits that enter from the left are set to zero for the first word, while those that exit from the previous word are used for the others. The bits that exit to the left of the last word would instead end up in the first word of the next line. But this behavior is not wanted, because it alters the image.
 
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_shift.drawio.png)
+
 To avoid altering the sprite image during the shift, we must add 16 zeroed pixels after each line of the image. This empty space will accommodate the bits that exit from the shift of the last word and therefore the image will remain intact. Some graphics export tools are able to add this strip of 16 zeroed pixels to the image. However, adding the empty strip increases the size of the sprite images.
 
 Is there a way to avoid the increase in size?
