@@ -57,15 +57,35 @@ Let's remember that the Blitter allows us to mask the first and last word of the
 
 Now we can try to draw a Bob over the scrolling background seen in part 12. We will reuse the code of part 12.
 
-As an image we use the R-Type player's spaceship, shown in the following figure.
+As an image we use the R-Type player's spaceship, shown in the following figure. Actually this image contains 3 animation frames of the ship, respectively: movement up, normal, movement down. An image containing the various animation frames of a sprite is called in jargon **spritesheet**.
+Please note that the ship spritesheet must use the same palette as the previously created tileset.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/ship.png)
 
 First we export the raw file and the mask using the amigeconv tool:
 
-Now we load the two images into the ram chip segment:
+```
+amigeconv -f bitplane -d 4 ship.png ship.raw
+amigeconv -f bitplane -m -d 1 ship.png ship.mask
+```
 
-To draw the Bob we create a new routine, called `draw_bob`. We try to make it as generic as possible, because we will use it very often. The input parameters are the following:
-* a
-* b
+Now we load the two images into the chip ram segment:
+
+```m68k
+;*****************************************************************************************************************
+; Graphics data
+;*****************************************************************************************************************
+
+           SECTION    graphics_data,DATA_C       ; segment loaded in CHIP RAM
+
+tileset    incbin     "gfx/rtype_tileset.raw"    ; 320x304, 16 colors
+palette    incbin     "gfx/rtype.pal"
+
+ship_gfx   incbin     "gfx/ship.raw"             ; ship spritesheet 96x30, 3 cols x 1 row, frame size: 32 x 30
+ship_mask  incbin     "gfx/ship.mask"
+```
+
+To draw the Bob we create a new routine, called `draw_bob`. We try to make it as generic as possible, because we will use it very often. Below is the commented source code of this routine.
 
 ```m68k
 ;*****************************************************************************************************************************************
@@ -168,9 +188,37 @@ draw_bob:
              rts
 ```
 
-The complete code can be found here.
+We will call this routine in the main loop, as shown in the following code snippet:
 
-By running the code we will get the output in the following image and video linked below.
+```m68k
+mainloop  bsr       wait_vblank
+          bsr       swap_buffers
 
+          bsr       scroll_background
+
+          lea       ship_gfx,a0          ; ship's image address
+          lea       ship_mask,a1         ; ship's mask address
+          move.l    draw_buffer,a2       ; destination video buffer address
+          move.w    #16,d0               ; x-coordinate of ship in px
+          move.w    #81,d1               ; y-coordinate of ship in px
+          move.w    #32,d2               ; ship width in px
+          move.w    #30,d3               ; ship height in px
+          move.w    #1,d4                ; spritesheet column of ship
+          move.w    #0,d5                ; spritesheet row of ship
+          move.w    #96,a3               ; spritesheet width
+          move.w    #30,a4               ; spritesheet height
+          bsr       draw_bob             ; draws player ship
+
+          btst      #6,$bfe001           ; left mouse button pressed?
+          bne       mainloop 
+```
+
+The complete code can be found [here](https://github.com/stefanocoppi/amiga_game_prog/blob/master/src/part13/part13.s).
+
+By running the code we will get the output in the following image and video.
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part13_output.png)
+
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part13_output2.gif)
 
 
