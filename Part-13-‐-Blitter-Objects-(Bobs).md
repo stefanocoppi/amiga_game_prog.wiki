@@ -42,7 +42,7 @@ At this point we need a logic function that implements the following logic:
 The value to insert in bits 0-7 of BLTCON0 is equal to `$CA`.
 I will avoid the theoretical demonstration of how to get this value.
 
-## Shifting and Masking the last word
+## Shifting and masking the last word
 
 In part 12 we saw that to copy an image with the Blitter in an x ​​position that is not a multiple of 16 we need to use the shift register. This explains why we used the A, B channels for the mask and the image, since only these two channels have the shifter.
 
