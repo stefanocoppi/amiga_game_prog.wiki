@@ -19,7 +19,7 @@ We use the concept of **mask**. This is a 1-bitplane image, where the transparen
 It is possible to automatically generate the mask from the color image of the sprite. Using the `amigeconv` tool we need to type the following command:
 
 ```
-amigeconv -f bitplane -m image.png image.mask
+amigeconv -f bitplane -m -d 1 image.png image.mask
 ```
 
 The `image.mask` file will contain the mask, in raw format.
