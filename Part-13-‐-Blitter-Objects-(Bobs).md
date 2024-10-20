@@ -14,7 +14,7 @@ How do we indicate the solid and transparent parts of a sprite image?
 
 We use the concept of **mask**. This is a 1-bitplane image, where the transparent parts are set to zero, while the solid parts are set to one. The image below shows a sprite and its mask.
 
-![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/sprite_mask.png)
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/sprite_mask2.png)
 
 It is possible to automatically generate the mask from the color image of the sprite. Using the `amigeconv` tool we need to type the following command:
 
