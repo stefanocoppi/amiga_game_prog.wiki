@@ -52,7 +52,7 @@ To avoid altering the sprite image during the shift, we must add 16 zeroed pixel
 
 Is there a way to avoid the increase in size?
 
-Let's remember that the Blitter allows us to mask the first and last word of the A channel. In this case we must set the mask of the last word to $0000, so that the background is always taken for the entire 16 pixel word. Obviously we must increase the horizontal size of the Blitter window by 1 word compared to the width of the image. The following image exemplifies the previous explanation.
+If we increase the width of the Blitter window by 1 word, we will get those 16 pixels that are needed at the end of the line to accommodate the bits moved by the shift, without increasing the size of the image file. What will those 16 extra pixels read by the Blitter contain? They will contain the first 16 pixels of the next line, instead we want them to be zeroed out. Let's remember that the Blitter allows us to mask the first and last word of the A channel. In this case we must set the mask of the last word to $0000, so that the 16 added pixels are zeroed out. This way these 16 additional pixels can accommodate the bits moved by the shift. The following image exemplifies the previous explanation.
 
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/blitter_shift.drawio2.png)
 
