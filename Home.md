@@ -17,7 +17,7 @@ The tutorial contents will be the following:
 - [Part 10 - Blitter](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-10-%E2%80%90-Blitter)
 - [Part 11 - Tiles and tilemaps](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-11-%E2%80%90-Tiles-and-tilemaps)
 - [Part 12 - Scrolling Background](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-12-%E2%80%90-Scrolling-Background)
-- Bobs
+- [Part 13 - Blitter Objects (Bobs)](https://github.com/stefanocoppi/amiga_game_prog/wiki/Part-13-%E2%80%90-Blitter-Objects-(Bobs))
 - Joystick input
 - Player Ship
 - Enemies
