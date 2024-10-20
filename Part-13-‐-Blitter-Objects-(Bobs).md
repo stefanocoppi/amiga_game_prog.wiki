@@ -217,8 +217,10 @@ The complete code can be found [here](https://github.com/stefanocoppi/amiga_game
 
 By running the code we will get the output in the following image and video.
 
+![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part13_output2.gif)
+
 ![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part13_output.png)
 
-![](https://github.com/stefanocoppi/amiga_game_prog/blob/master/tutorials/images/part13_output2.gif)
+
 
 
